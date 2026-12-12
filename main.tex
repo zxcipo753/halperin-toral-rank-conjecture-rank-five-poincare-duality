@@ -1,0 +1,1916 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Halperin's Toral Rank Conjecture in Rank Five for Poincaré Duality Spaces},
+  pdfauthor={Qian Peng and Peiwei Wu}}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\HU}{H_U}
+\newcommand{\Cech}{\v{C}ech}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\ann}{ann}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Alt}{Alt}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+
+\title{Halperin's Toral Rank Conjecture in Rank Five for Poincar\'e Duality Spaces}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An almost-free action of a five-dimensional torus on a closed orientable
+manifold forces the sum of its rational Betti numbers to be at least
+\(32\). We prove the same bound for principal extensions by five odd
+generators over a field of characteristic zero whenever the fiber has
+Poincar\'e duality. There is no restriction on the formal dimension or
+on the degrees of the transgressions. In odd formal dimension we detect
+a primitive exterior class in the cohomology of a symplectic bundle on
+punctured affine space. In even formal dimension a partial trace of two
+alternating trilinear products forces five independent primitives in
+the only possible smaller case. Their ten pair products contradict
+duality by a rank calculation for a four-form. We also obtain bounds
+without duality and linear bounds for duality fibers in higher ranks.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+
+For the translation action of \(T^r=(S^1)^r\) on itself, the sum of
+the rational Betti numbers is \(2^r\). Halperin's toral rank conjecture
+asks whether this is the minimum for an almost-free \(T^r\)-action on
+a nonempty finite CW complex. Almost freeness means that all stabilizers
+are finite. For the problem posed in 1985 and its algebraic formulations
+see \cite[Problem~1.4]{Hal}, \cite[\S8]{Hal87} and
+\cite[Conjectures~7.20--7.21]{FOT}.
+
+The work of Allday and Puppe \cite{APbounds,AP} and Puppe
+\cite[Theorem~1.1]{Puppe} gives the conjectured bound for \(r\le3\)
+and the lower bound \(2(r+1)\) for \(r\ge3\). Amann
+\cite[Theorem~A]{Amann12} obtained \(2(r+\lfloor r/3\rfloor)\)
+in characteristic zero. Both linear estimates give \(12\) at rank
+five. Peng and Wu \cite{PW4} proved the general rank-four bound
+by recovering a duality pairing from two kernels of a minimal free
+model. We explain below why that argument stops at four.
+
+There are also results in arbitrary rank under geometric or algebraic
+hypotheses. Ustinovskiy \cite{Ustinovskiy} treated almost-free subtori
+of the coordinate torus on moment-angle complexes. Amann and Zoller
+\cite[Theorem~A]{AZ} proved the inequality for MOD-formal actions and
+actions with formal core, among other cases. For a \(c\)-symplectic
+space one has Poincar\'e duality of dimension \(2m\) and a class
+\(\omega\) of degree two with \(\omega^m\ne0\). Zoller \cite{Zoller}
+established the conjecture in this setting through dimension eight.
+Wu and Peng \cite[Theorem~A]{WPcsymp} proved it when \(r-d\le6\)
+or \(2m-d\le16\), where \(d\) is the rank of the degree-one
+transgression. Their argument uses the power of \(\omega\), which
+need not exist for a duality space of rank five. Here we treat rank
+five in every formal dimension, even or odd, without any hypothesis
+on degree two. The rank-six and higher-rank low-dimensional results
+for \(c\)-symplectic spaces in \cite{WPcsymp} remain separate.
+
+\subsection*{Principal extensions}
+
+A CDGA will mean a nonnegatively graded unital commutative differential
+graded algebra, with the graded sign rule and differential of degree
+one. For a connected finite-dimensional graded algebra \(H\), write
+\(\max\deg H\) for its formal dimension. We say that \(H\) has
+\emph{Poincar\'e duality} in dimension \(D=\max\deg H\) if \(H^D\)
+is a line and multiplication \(H^i\otimes H^{D-i}\to H^D\) is
+perfect for every \(i\).
+
+\begin{theorem}[Rank five with Poincar\'e duality]\label{thm:main}
+Let \(k\) have characteristic zero and let \(A\) be a CDGA over \(k\)
+with \(H^0(A)=k\) and \(\dim_k H(A)<\infty\). For five closed
+elements \(a_i\in A^{w_i}\), with the \(w_i\ge2\) even, form
+\begin{equation}\label{eq:principal}
+ C=A\otimes_k\Lambda(e_1,\ldots,e_5),\qquad
+ |e_i|=w_i-1,\quad d|_A=d_A,\quad de_i=a_i .
+\end{equation}
+If \(H(C)\) is a Poincar\'e duality algebra of any formal dimension
+\(D\), or equivalently if \(H(A)\) has Poincar\'e duality, then
+\[
+                         \dim_k H(C)\ge32 .
+\]
+Equality holds for \(A=k\) and \(a_i=0\) for every \(i\).
+\end{theorem}
+
+We call the extension principal because all the \(a_i\) belong to
+\(A\). They can be dependent or zero. For a list of length \(r\) put
+\begin{equation}\label{eq:notation}
+\begin{gathered}
+ S=k[t_1,\ldots,t_r],\qquad |t_i|=w_i,\qquad
+ \fm=(t_1,\ldots,t_r),\\
+ K=(S\otimes_k\Lambda(e_1,\ldots,e_r),\,de_i=t_i),\qquad
+ C=A\otimes_S K .
+\end{gathered}
+\end{equation}
+Here \(dS=0\) and \(S\to A\) sends \(t_i\) to \(a_i\).
+The Koszul augmentation \(K\to k\) is a quasi-isomorphism by the
+one-variable calculation in each factor. We call \(C\) the fiber
+of this model. In the topological statement we use rational
+Poincar\'e duality spaces in the usual finite CW setting of the
+conjecture. The explicit model formulation covers more general spaces.
+
+\begin{corollary}[Almost-free actions of the five-torus]\label{cor:action}
+Every connected rational Poincar\'e duality space \(X\) admitting an
+almost-free \(T^5\)-action satisfies
+\begin{equation}\label{eq:topological}
+                       \dim_{\Q}H^*(X;\Q)\ge32 .
+\end{equation}
+In particular this holds for every closed orientable manifold of any
+dimension admitting such an action.
+
+More generally, let \(X\) be connected with rational cohomology a
+Poincar\'e duality algebra. It suffices that \(X\) admit a rational
+\(T^5\)-Borel CDGA model \(S\to A\) with \(k=\Q\), \(r=5\),
+\(w_i=2\), \(H^0(A)=\Q\), \(\dim_{\Q}H(A)<\infty\), and rational
+fiber model \(A\otimes_S K\).
+For every relative Sullivan algebra \(A=S\otimes\Lambda V\) over
+this \(S\) with \(H^0(A)=\Q\) and finite-dimensional cohomology, if
+\(H(A/\fm A)\) has Poincar\'e duality then \(\dim_{\Q}H(A/\fm A)\ge32\).
+\end{corollary}
+
+\begin{proof}
+Let \(T=T^5\) and \(B=ET\times_T X\). Pulling \(ET\to BT\) back
+along \(B\to BT\) gives the principal bundle
+\(ET\times X\to B\). Its total space is homotopy equivalent to \(X\).
+The universal bundle is modeled by \(S\to K\), with the five classes
+of the circle factors transgressing to the polynomial generators.
+Indeed the restriction at \(t_i=0\) is the exterior model of \(T\),
+and \(K\) is acyclic in positive degrees. Choose a rational model
+\(S\to A\) of the classifying map, representing the five pulled-back
+classes by cocycles. The pullback theorem over the simply connected
+base \(BT\) identifies a model of the total space with
+\(A\otimes_S K\) \cite{FHT,FOT}. Equivalently the derived tensor
+product with \(\Q\) over \(S\) is computed by the relative Sullivan
+resolution \(K\). The simple connectivity used here is that of \(BT\).
+Neither simple connectivity nor nilpotence of \(X\) is required
+\cite{AZ,PW4}.
+
+For an almost-free action on a finite CW complex or a closed manifold,
+the rational Borel cohomology is finite-dimensional by the finiteness
+theorem for torus actions \cite{AP, Zoller}. Connectedness gives
+\(H^0(B;\Q)=\Q\). Thus in both the geometric and the stated model
+setting, Theorem~\ref{thm:main} applies to the cohomology of \(X\).
+An orientable closed connected manifold has the required duality.
+If there are several components, the connected torus preserves each,
+so the same estimate holds on each component.
+
+For the relative Sullivan assertion consider the augmentation
+\[
+                   A\otimes_S K\longrightarrow A/\fm A .
+\]
+Well-order a homogeneous Sullivan basis so that every generator has
+differential in the algebra on its predecessors over \(S\). The
+initial map is \(K\to\Q\). At a successor stage, for a generator \(v\),
+filter each side by powers \(v^j\) with \(j\le p\). The terms obtained
+by differentiating \(v\) have smaller exponent. Each nonzero successive
+quotient is therefore the preceding comparison shifted by \(p|v|\).
+The cohomology sequences give a quasi-isomorphism at each finite
+filtration step. Taking the union handles an even generator with
+unbounded powers. At limit ordinals both sides are filtered unions
+of the earlier complexes, and filtered unions of vector spaces are
+exact. Transfinite induction proves the comparison. Duality of the
+quotient now gives the result by Theorem~\ref{thm:main}.
+\end{proof}
+
+For infinite spaces the finiteness condition matters. The free action
+on \(ET^5\) has contractible total space and Borel construction
+homotopy equivalent to \(BT^5\). Thus duality of ordinary rational
+cohomology alone cannot replace Borel finiteness in that generality.
+
+\subsection*{Bounds on the kernels}
+
+Set
+\begin{align*}
+ M &= H^{\mathrm{even}}(A), & N &= H^{\mathrm{odd}}(A), \\
+ h &= \dim_k H(C), & q &= \max\deg H(A), & D &= \max\deg H(C).
+\end{align*}
+The free differential \(S\)-module \((F,\delta)\) constructed in
+Section~\ref{sec:model} has a graded symmetric chain product \(\mu\).
+On \(U=\Spec S\setminus\{\fm\}\) let \(E,G\) be the kernels on
+its even and odd parts, of ranks \(a,b\), respectively. We will see
+that \(h=2(a+b)\). A split bundle is a direct sum of graded free
+lines. In any graded decomposition \(G=T\oplus L\) used below,
+\(L\) is split and its line generators are global polynomial
+boundaries. Allow \(L=0\). Write \(\iota,\pi\) for inclusion and
+projection of \(T\). For an even polynomial cycle \(x\), put
+\[
+                         U_x=\pi\mu(x,\iota-).
+\]
+For a section \(v\) of \(T\), the notation \([v]\) means the
+class of \(\iota v\) in \(N\). All section statements allow
+homogeneous sections of arbitrary internal degree.
+
+\begin{theorem}[Rank five without duality]\label{thm:mixed}
+Keep the hypotheses on \(A,k,w_i,a_i\) in Theorem~\ref{thm:main},
+with no duality assumption. Put \(u=\dim_k H^D(C)\), and let
+\(s=u\) for \(D\) even and \(s=0\) for \(D\) odd.
+If \(N=0\), then \(h\ge32\). If \(N\ne0\), then
+\begin{equation}\label{eq:mixed}
+ a\ge3+u-s,\qquad b\ge6+s,\qquad
+ \rk T\ge6,\qquad h\ge18+2u\ge20 .
+\end{equation}
+In particular \(u\ge7\) suffices for \(h\ge32\). When \(\rk T=6\),
+\begin{equation}\label{eq:trace}
+ (6[x]-\tr U_x)N=0,\qquad
+ \phi(v)N=0\quad
+ (v\in\Gamma T,\ [v]=0,\ \phi\in\Gamma T^*).
+\end{equation}
+In either parity case for the base, if \(p\) odd classes of \(H(A)\)
+have nonzero product, then
+\[
+                        b\ge4+p+s,\qquad \rk T\ge4+p .
+\]
+The empty product is allowed.
+\end{theorem}
+
+The traces and evaluations in \eqref{eq:trace} are polynomials, acting
+through \(S\to M\). When \(N\ne0\) the trace formula at rank six
+says that every even cohomology class acts on \(N\) as a polynomial.
+The passage from this assertion to a statement about relations of the
+unit is one place where duality enters the proof.
+
+\begin{theorem}[Higher ranks]\label{thm:higher}
+In \eqref{eq:notation} let \(r\ge5\), with the same hypotheses on the
+base and weights as above. Set
+\[
+ s_r=\left\lfloor\frac{r-1}{2}\right\rfloor,\qquad
+ B_r=\begin{cases}N & r\ \text{odd},\\ M & r\ \text{even}.\end{cases}
+\]
+If \(B_r\ne0\), then \(\rk T\ge3s_r\). At equality,
+\begin{equation}\label{eq:generaltrace}
+ (3s_r[x]-\tr U_x)B_r=0,\qquad
+ \phi(v)B_r=0\quad([v]=0)
+\end{equation}
+with the conventions of \eqref{eq:trace}. For a Poincar\'e duality
+fiber the following are lower bounds for \(h\).
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Hypothesis & \(r\) odd & \(r\) even\\
+\midrule
+\(D\) even & \(6r+2\) & \(6r-4\)\\
+\(D\) odd and \(N\ne0\) & \(4r+12\) & \(4r+8\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row is \(h\ge12s_r+8\). For \(N=0\) one has \(h\ge2^r\)
+even without duality.
+\end{theorem}
+
+\subsection*{Structure of the proof}
+
+At rank four, a failure of the conjecture leaves at most five ranks
+between the two kernels after the unit and a top line are removed.
+A rank-two summand then supplies a determinant pairing between the
+first and second intermediate cohomology groups \cite{PW4}. At rank
+five, \(h<32\) leaves room for ranks six and seven. Moreover, the
+complementary \Cech{} degrees \(1\) and \(3\) of a given kernel
+recover the same base parity, and degree \(2\) pairs with itself.
+The determinant argument loses its link between \(M\) and \(N\).
+
+We retain the cohomology products of the connecting classes.
+In odd formal dimension, four copies of the connecting class of the
+unit and two complementary odd classes give a nonzero exterior class
+killed by symplectic contraction. A global left inverse in degrees
+above the middle forces \(b\ge12\). In even formal dimension the
+kernels pair with each other. Alternating two ternary products and
+contracting one slot gives \eqref{eq:trace}, leaving only \(a=b=7\)
+below the desired bound. We show that every entry of the even
+differential belongs to the ideal of relations of the unit. Five
+primitive elements then supply ten independent pair products. The
+pairing on these products comes from a four-form in dimension five,
+and the unit cannot raise its rank. This rules out the last case.
+
+Sections~\ref{sec:cech}--\ref{sec:even} carry out these arguments.
+Section~\ref{sec:euler} treats cohomology in a single parity.
+Sections~\ref{sec:projective} and~\ref{sec:examples} examine numerical
+tests and the role of the principal hypothesis. Section~\ref{sec:higher}
+extends the contraction to trees of ternary products. The mixed-parity
+case without duality remains open here beyond the stated bounds.
+
+\section{A free model and the two dualities}\label{sec:model}
+
+We use \(r=5\) unless specified. The constructions in this section
+apply to any finite list of weights. A shift of a graded module means
+\(V[c]^j=V^{j-c}\), and \(L_c=S[c]\) has a generator of degree \(c\).
+In tensor products of differential modules over \(S\) we use
+\[
+ d(u\otimes v)=du\otimes v+(-1)^{|u|}u\otimes dv,\qquad
+ d_{\Hom}f=d_{\rm out}f-(-1)^{|f|}f d_{\rm in}.
+\]
+The grading of a free generator will be distinguished from the total
+degree of a polynomial multiple of that generator.
+
+\subsection*{Minimization and the product}
+
+We give the weighted construction of the model used in \cite{PW4}.
+The product will be evaluated in two different ways, on cycles over
+\(S\) and after specialization at \(\fm\).
+
+\begin{lemma}\label{lem:model}
+There is a quasi-isomorphism \(f:(F,\delta)\to A\) of differential
+\(S\)-modules with \(F\) finite free and
+\begin{equation}\label{eq:minimal}
+           F\cong S\otimes_k H(C)\quad\text{as graded modules},
+           \qquad \delta F\subset\fm F .
+\end{equation}
+The module admits an \(S\)-bilinear chain map
+\(\mu:F\otimes_S F\to F\) with
+\(\mu(u,v)=(-1)^{|u||v|}\mu(v,u)\).
+It induces the products of \(H(A)\) on \(H(F)\) and of \(H(C)\)
+on \(F/\fm F\) under the respective identifications.
+\end{lemma}
+
+\begin{proof}
+Filtering \(C\) by the number of exterior letters gives first page
+\(H(A)\otimes_k\Lambda(e_1,\ldots,e_r)\), so \(H(C)\) is finite.
+On \(R=S\otimes_k C\) take the differential \(\Delta\) which agrees
+with \(d_A\) on \(A\), vanishes on \(S\), and sends \(e_i\) to
+\(a_i-t_i\). The evaluation \(R\to A\) given by \(t_i\mapsto a_i\),
+\(e_i\mapsto0\) is a quasi-isomorphism. In the coordinates
+\(s_i=t_i-a_i\) the added variables occur in pairs
+\(\Delta(e_i s_i^j)=-s_i^{j+1}\) for \(j\ge0\). Only constants
+remain in the cohomology of each such factor over \(k\).
+
+Choose \(C=H'\oplus V\oplus d_C V\) over \(k\), with \(H'\) a
+space of representatives and \(V\) a complement to the cycles.
+Write \(\widetilde V=S\otimes_k V\). Projecting
+\(\Delta|_{\widetilde V}\) to \(S\otimes_k d_C V\) and then applying
+the inverse of \(1\otimes d_C|_V\) gives \(1+J_0\) on
+\(\widetilde V\). Each term of \(J_0\) removes an \(e_i\) and
+then lowers the \(C\)-degree by one more, a total decrease of
+\(w_i\ge2\). Consequently \(\sum_{j\ge0}(-J_0)^j\) is finite on
+each element, even for infinite-dimensional \(C\). This proves
+invertibility of the projected differential.
+
+It follows that \(B=\widetilde V\oplus\Delta\widetilde V\) is a
+graded complement to \(S\otimes_k H'\) in \(R\). It is a subcomplex
+with contraction \(h_B\) taking \(\Delta v\) to \(v\) and \(v\)
+to zero for \(v\in\widetilde V\). Put \(F=R/B\). Reduction modulo
+\(\fm\) gives the complex \(C/(V\oplus d_C V)\) with zero
+differential. To obtain a map in the desired direction take a graded
+section \(s:F\to R\). The map \(d_{\Hom}s\) is a cycle with values
+in \(B\), so \(d_{\Hom}(h_B d_{\Hom}s)=d_{\Hom}s\). Composing the
+chain section \(s-h_B d_{\Hom}s\) with evaluation gives \(f\).
+
+A nonzero coefficient of a generator of degree \(j\) in the differential
+of one of degree \(i\) has degree \(i+1-j\ge2\). Thus \(j<i\).
+Filtering any tensor power \(F^{\otimes p}\) by the sum of its
+generator degrees gives a finite filtration by graded summands with
+zero differential on the successive free quotients. Tensoring an
+acyclic complex with this filtration, or taking Hom from it into
+an acyclic complex, gives acyclic complexes by the exact sequences
+of the filtration. In particular both operations preserve
+quasi-isomorphisms, by applying them to mapping cones.
+
+Apply \(\Hom_S(F^{\otimes 2},-)\) to \(f\). Lift the cohomology class
+of \((u,v)\mapsto f(u)f(v)\) to a degree-zero chain map with target
+\(F\). Averaging it with its graded transpose gives \(\mu\) with
+\(f\mu\simeq m_A(f\otimes f)\), where \(m_A\) is multiplication.
+This proves the assertion on \(H(F)\).
+
+For the specialization use the maps
+\begin{equation}\label{eq:zigzag}
+ F/\fm F\ \xleftarrow{\ 1\otimes\varepsilon\ }\ F\otimes_S K
+          \ \xrightarrow{\ f\otimes1\ }\ A\otimes_S K=C .
+\end{equation}
+The first is a quasi-isomorphism by the filtration of \(F\), the
+second by the exterior filtration of \(K\). On the middle complex
+use the product
+\[
+ (u\otimes\alpha)(v\otimes\beta)
+       =(-1)^{|\alpha||v|}\mu(u,v)\otimes\alpha\beta .
+\]
+Augmentation preserves it, and the homotopy for \(f\mu\) tensored
+with multiplication of \(K\) makes the right arrow multiplicative
+on cohomology. The left complex has zero differential, proving the
+second product assertion.
+\end{proof}
+
+Let \(\one\in F^0\) represent the unit of \(H(A)\). It exists uniquely
+since \(F\) is nonnegative and its degree-zero generators are cycles.
+The cycle \(\one\otimes1\) in \eqref{eq:zigzag} shows that
+\(\bar\one\) is the unit of \(F/\fm F\). In particular \(\mu(\one,-)\)
+is an automorphism of the graded free module. Indeed it is the identity
+modulo \(\fm\), so its difference from the identity strictly lowers
+generator degree. We use neither a strict unit nor associativity
+for \(\mu\) on chains.
+
+\subsection*{Duality before and after adjoining a primitive}
+
+The following argument extends the circle calculation of
+\cite[Lemma~2.1]{WPcsymp} to all the weights and gives both directions.
+
+\begin{lemma}\label{lem:gysin}
+The algebras \(H(A)\) and \(H(C)\) have the same top multiplicity, and
+\begin{equation}\label{eq:top}
+                         D=q+\sum_{i=1}^r(w_i-1).
+\end{equation}
+One has Poincar\'e duality if and only if the other does.
+\end{lemma}
+
+\begin{proof}
+Consider one extension by \(e\) of odd degree \(\ell>0\). Let \(L\)
+be the cohomology before the extension, \(H'\) the cohomology after it,
+and \(\alpha=[de]\in L^{\ell+1}\). Write \(e\) on the right. Inclusion
+of the original complex and projection to the coefficient of \(e\)
+give a long exact sequence with connecting map multiplication by
+\(\alpha\) up to the sign of the coefficient. Hence
+\begin{equation}\label{eq:gysin}
+ 0\longrightarrow L/\alpha L \xrightarrow{\,j\,} H'
+    \xrightarrow{\,\int\,}(\ann_L\alpha)[\ell]\longrightarrow0 .
+\end{equation}
+In fact \(d(be)=(db)e+(-1)^{|b|}b\,de\), and taking the coefficient
+on the right gives \(\int(j(\bar x)y)=x\int y\).
+If \(n=\max\deg L\), then \(L^n\subset\ann_L\alpha\), and integration
+identifies \((H')^{n+\ell}\) with \(L^n\). This proves the assertion
+on the top and finiteness at each step.
+
+Suppose one of the two algebras has duality. Fix a functional
+\(\lambda:L^n\to k\) identifying this line with \(k\), extended by
+zero. The top functional on \(H'\) is \(\lambda\int\). Consider
+\[
+ L/\alpha L\times\ann_L\alpha\longrightarrow k,\qquad
+                 (\bar x,z)\longmapsto\lambda(xz).
+\]
+If \(H'\) has duality, every nonzero \(j(\bar x)\) pairs nontrivially
+with some \(y\). Taking \(z=\int y\) proves injectivity on the left.
+The two spaces have equal dimension by rank-nullity for multiplication
+by \(\alpha\), so this pairing is perfect.
+
+Let \(\Phi:L\to L^*\) send \(x\) to \(\lambda(x\,{-})\), with
+\(\alpha\) acting on the dual by precomposition. Restriction induces
+\(L^*/\alpha L^*\cong(\ann_L\alpha)^*\), because the image of the
+transpose is the annihilator of the kernel. Thus
+\(L^*=\Phi(L)+\alpha L^*\). Since \(\alpha\) is even,
+\(\alpha\Phi(L)\subset\Phi(L)\). Iteration and nilpotence of
+\(\alpha\) give \(\Phi(L)=L^*\). Equality of dimensions proves
+duality of \(L\).
+
+Conversely, under duality of \(L\), the subspace \(\alpha L\) is
+orthogonal to \(\ann_L\alpha\) and has precisely its codimension.
+This proves perfection of the displayed pairing. A class of \(H'\)
+with nonzero integral therefore pairs with a pullback, and a nonzero
+class of zero integral is a pullback pairing with a lift under
+\(\int\). This gives duality of \(H'\). Iterating \eqref{eq:gysin}
+proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:lift}
+Under duality the free module \(F\) has a perfect graded symmetric
+\(S\)-bilinear pairing with values in \(L_D\) such that
+\begin{equation}\label{eq:adjoint}
+ \langle\delta u,v\rangle+(-1)^{|u|}\langle u,\delta v\rangle=0 .
+\end{equation}
+Its reduction is the top product pairing of \(H(C)\).
+\end{lemma}
+
+\begin{proof}
+Choose an orientation of \(H^D(C)\). Extend the corresponding
+functional on the degree-\(D\) generators to \(\tau:F\to L_D\)
+by \(S\)-linearity and by zero on lower generators. The strict
+decrease of generator degree implies \(\tau\delta=0\). Set
+\(\langle u,v\rangle=\tau\mu(u,v)\). The chain rule gives
+\eqref{eq:adjoint}. By Lemma~\ref{lem:model} the adjoint map
+\(F\to\Hom_S(F,L_D)\) is an isomorphism modulo \(\fm\).
+Its cokernel is zero by graded Nakayama, since a nonzero bounded-below
+graded cokernel would have a least nonzero degree. A surjection
+between free modules of the same finite rank is an isomorphism.
+\end{proof}
+
+\section{Four connecting maps on punctured affine space}\label{sec:cech}
+
+Return to five variables. The cohomology of the two kernel bundles
+records the cohomology of the base in three consecutive degrees.
+We need the products leading from these groups into a fourth group.
+For this reason we describe the connecting maps on cochains.
+
+\subsection*{Lines, sections and cup products}
+
+On \(U=\Spec S\setminus\{\fm\}\) use the affine cover by \(D(t_i)\).
+Write \(\HU^j(B)\) for its \Cech{} cohomology with values in a graded
+bundle \(B\), retaining every internal degree, and \(\Gamma B=\HU^0(B)\).
+A subscript on a group denotes internal degree. We keep the notation
+\(L_c\) for the restriction of a free line. Then
+\begin{equation}\label{eq:lines}
+\begin{aligned}
+ \Gamma L_c&=S[c], &\HU^j(L_c)&=0\quad(1\le j\le3),\\
+ \HU^4(L_c)&=\left(\bigoplus_{\nu_1,\ldots,\nu_5\ge1}
+                 k\,t_1^{-\nu_1}\cdots t_5^{-\nu_5}\right)[c].
+\end{aligned}
+\end{equation}
+Indeed, fix a Laurent monomial and let \(J\) be the set of indices
+with negative exponent. Its cochains are indexed by nonempty subsets
+containing \(J\). For \(J=\varnothing\) these are the cochains of a
+simplex. For nonempty proper \(J\), insertion of a fixed index
+outside \(J\), with its incidence sign and zero on repetitions,
+contracts this complex. For full \(J\) only the fivefold intersection
+contributes. The cohomology calculation is therefore valid in each
+weight separately.
+
+We use ordinary tensor products of bundles in forming cup products,
+with \Cech{} differential \(d_{\rm C}\). If \(\alpha,\beta\) have
+\Cech{} degrees \(i,j\), the ordinary flip of coefficients sends
+\(\alpha\smile\beta\) to \((-1)^{ij}\beta\smile\alpha\) in cohomology.
+For detail, take the simplex diagonal sending an ordered simplex
+\([v_0,\ldots,v_n]\) to
+\[
+                \sum_{h=0}^n [v_0,\ldots,v_h]\otimes[v_h,\ldots,v_n].
+\]
+The face formula makes this and its signed chain flip chain maps.
+They agree on vertices. If their difference is \(D'\) and a homotopy
+\(H\) is defined on all proper faces of \(\sigma\), then
+\(D'\sigma-H(\partial\sigma)\) is a cycle in the tensor square of
+the chains of \(\sigma\). For \(\dim\sigma>0\) it bounds there,
+since contraction of the simplex to a vertex is a chain homotopy
+equivalence and so is its tensor square. Choose a bounding chain as
+\(H(\sigma)\). This defines the homotopy compatibly on faces.
+Restricting all coefficient sections to the intersection for
+\(\sigma\) permits evaluation of the homotopy on these cochains.
+The sign just proved is independent of the internal sign of \(\mu\).
+
+\subsection*{Parity sequences}
+
+Let \(F_i\) be the part of \(F\) of degrees congruent to \(i\) modulo
+two, and write \(\delta_i=\delta|_{F_i}\). On \(U\) put
+\(Z_0=E=\ker\delta_0\) and \(Z_1=G=\ker\delta_1\).
+A power of \(\fm\) kills \(H(F)\) by finiteness and grading. The
+complex thus becomes exact after any \(t_i\) is inverted. To split it
+there, order the basis by generator degree and construct \(h_0\)
+of degree \(-1\) inductively. Once \(\delta h_0+h_0\delta=1\)
+on earlier generators, \(v-h_0\delta v\) is a cycle for the next
+generator \(v\). Choose \(h_0v\) to be a homogeneous primitive of
+that cycle. This gives a contraction, hence the kernels are bundles
+and the sequences
+\begin{equation}\label{eq:parity}
+ 0\longrightarrow Z_i\longrightarrow F_i
+       \xrightarrow{\ \delta_i\ } Z_{1-i}[-1]\longrightarrow0
+       \qquad(i=0,1)
+\end{equation}
+are locally split. In particular
+\begin{equation}\label{eq:ranks}
+ \rk F_0=\rk F_1=a+b=:m,\qquad h=2m .
+\end{equation}
+By \eqref{eq:lines} and left exactness, sections of \(Z_i\) are the
+polynomial cycles. A section is a \emph{boundary} if it has a
+polynomial primitive. Local primitives on \(U\) always exist.
+
+Denote the connecting maps of \eqref{eq:parity} by \(\partial\),
+suppressing shifts. Lifting under \(\delta\) and applying \(d_{\rm C}\)
+lowers internal degree by one, changes parity, and raises \Cech{}
+degree by one. For \(x\in H(A)\) homogeneous take a cycle \(P_0(x)\)
+in \(F\), with \(P_0(1)=\one\), and write \(P_j(x)=\partial^j P_0(x)\).
+The first map on sections has kernel the boundaries and is onto by
+\eqref{eq:lines}. The next two maps are isomorphisms and the last
+is injective. In particular, for \(v\equiv i\pmod2\),
+\begin{equation}\label{eq:groups}
+ \begin{aligned}
+       P_j:\ H^{v+j}(A)&\xrightarrow{\ \sim\ }\HU^j(Z_i)_v
+                                      &&(1\le j\le3),\\
+       P_4:\ H^{v+4}(A)&\lhook\joinrel\longrightarrow\HU^4(Z_i)_v .
+ \end{aligned}
+\end{equation}
+These maps are \(S\)-linear with the indicated shifts. We will use
+\[
+                         c=P_1(1)\in\HU^1(G)_{-1}.
+\]
+
+\begin{lemma}\label{lem:splittings}
+The unit splits off \(L_0\) in \(E\). For each of the \(u\) top
+generators \(t\) of \(F\), its image \(\delta t\) splits off a line
+\(L_{D+1}\) in the kernel of parity opposite to \(D\). The splittings
+can be made simultaneous. Every graded rank-one summand of a kernel
+is isomorphic to a free line.
+\end{lemma}
+
+\begin{proof}
+Coefficient projection to \(\one\) retracts the unit line.
+For \(t\) in \(F_i\) of degree \(D\), projection to its coefficient
+line \(L_D\) kills all differential images by strict lowering. Thus
+on \(U\) it kills \(Z_i\). Factoring through \eqref{eq:parity} and
+shifting gives a map \(p_t:Z_{1-i}\to L_{D+1}\) with
+\(p_t(\delta t')\) the corresponding Kronecker coefficient for every
+top generator \(t'\). If these lines belong to \(E\), then
+\(p_t(\one)=0\) by degree. Subtract from the unit retraction its
+composite with the projection onto the sum of the top lines.
+This makes the retraction zero on all \(\delta t\).
+
+For a rank-one summand \(B\), the module \(\Gamma B\) is finite,
+since it is a summand of a polynomial kernel over the Noetherian
+ring \(S\). It recovers \(B\) on every \(D(t_i)\). Indeed, localizing
+the cover there gives one member equal to the whole open, which
+contracts the augmented \Cech{} complex. Trivialize the generic
+fiber by a nonzero homogeneous section, identifying \(\Gamma B\)
+up to shift with a fractional ideal \(J\). Then
+\[
+                  J=\bigcap_{\operatorname{ht}\fp=1} J_{\fp}
+\]
+inside the fraction field. All height-one points belong to \(U\).
+On any trivializing principal open a rational coefficient regular
+at its height-one points is regular on the open by unique
+factorization. This proves the equality by gluing. The valuation of
+each lattice \(J_{\fp}\) is the minimum of the valuations of a finite
+list of generators. Only finitely many are nonzero. The product of
+the corresponding prime elements to these powers generates the
+intersection. Thus \(\dim_k J/\fm J=1\), and a homogeneous lift of
+a basis generates by graded Nakayama. It is free by torsion-freeness.
+\end{proof}
+
+In particular a summand with nonzero intermediate cohomology has
+rank at least two. Since \(P_2(1)\ne0\) in \(\HU^2(E)\), removing
+the bottom line and \(u-s\) top lines gives
+\begin{equation}\label{eq:evenrank}
+                              a\ge3+u-s.
+\end{equation}
+For \(G\) we can take \(L\) to be exactly the \(s\) top lines,
+each generated by a boundary.
+
+\subsection*{Products of connecting classes}
+
+\begin{lemma}\label{lem:products}
+Use cup product followed by the restriction of \(\mu\) to cycles.
+For homogeneous \(x,y\in H(A)\) and \(0<i+j\le4\), \(i,j\ge0\),
+\begin{equation}\label{eq:product}
+                 P_i(x)P_j(y)=(-1)^{j|x|}P_{i+j}(xy).
+\end{equation}
+When an index is zero any cycle representative can be used.
+\end{lemma}
+
+\begin{proof}
+Let \(\alpha,\beta\) be cocycles with coefficients in the kernels.
+If \(\delta\tilde\alpha=\alpha\), then
+\(\mu(\tilde\alpha,\beta)\) lifts \(\mu(\alpha,\beta)\). Taking
+the \Cech{} coboundary yields
+\((\partial\alpha)\beta=\partial(\alpha\beta)\).
+For a lift of \(\beta\) one must use
+\((-1)^{|\alpha|}\mu(\alpha,\tilde\beta)\) to lift the product.
+Here \(|\alpha|\) is its internal degree. The coboundary adds the
+sign of its \Cech{} degree \(d\), giving
+\[
+             \alpha(\partial\beta)
+                    =(-1)^{d+|\alpha|}\partial(\alpha\beta).
+\]
+First remove the \(i\) connecting operations on the left by the
+first rule. The left factor now has \Cech{} degree zero and
+internal degree \(|x|\). Removing the \(j\) operations on the right
+gives the stated sign. The remaining product of sections represents
+\(xy\), and its first connecting map kills any change by a boundary.
+These rules also apply to a degree-four input in the image of \(P_4\)
+multiplied by a section.
+\end{proof}
+
+Fix any bracketing of a product of four copies of \(c\) followed by
+sections \(z_1,\ldots,z_p\) of \(G\) representing odd classes
+\(n_1,\ldots,n_p\). Its value is \(P_4(n_1\cdots n_p)\).
+To see the effect of permuting the inputs in the \emph{bundle map},
+keep the cup tensor in the original order. When the factors are
+reordered for evaluation, the \Cech{} flip counts inversions of
+the four \(c\)'s. The signs from \eqref{eq:product} count pairs
+consisting of a section preceding a \(c\). Indeed each such pair
+contributes at the unique binary multiplication separating its two
+leaves into a left and a right factor. Finally the odd base product
+counts inversions among the sections. Their sum counts all inversions.
+For a subtree of sections alone one uses its actual cycle product
+as representative. Thus the calculation uses associativity only
+in \(H(A)\).
+
+Alternation of the bundle map, with no factorial denominator, therefore
+evaluates to \((4+p)!\,P_4(n_1\cdots n_p)\). It factors through the
+ordinary exterior power. In particular
+\begin{equation}\label{eq:wedge}
+ c^{\wedge4}\wedge z_1\wedge\cdots\wedge z_p
+               \ne0\quad\text{in }\HU^4(\Lambda^{4+p}G)
+ \quad\text{if }n_1\cdots n_p\ne0 .
+\end{equation}
+Here exterior cup product means projection of the tensor cup product
+to the exterior power. In \(G=T\oplus L\) the class \(c\) comes
+uniquely from \(T\) by \eqref{eq:lines}. Projecting each section to
+\(T\) preserves its class because the removed generators are
+boundaries. Thus the same nonvanishing holds in \(T\). It proves
+\(\rk T\ge4+p\), and taking the complement of the top lines proves
+\(b\ge4+p+s\), including \(p=0\).
+
+\section{An alternating product and its partial trace}\label{sec:trace}
+
+Assume \(N\ne0\) and fix \(G=T\oplus L\) as in
+Theorem~\ref{thm:mixed}. A single nonzero odd base class gives only
+five inputs in \eqref{eq:wedge}. To test a sixth exterior power we
+supply an extra input by contracting it against the output of a
+trilinear product. Keeping that contraction variable will also
+measure the trace of multiplication.
+
+Define
+\[
+ R(u,v,w)=\mu\bigl(\mu(\iota u,\iota v),\iota w\bigr),\qquad
+ P(u,v,w)=\pi R(u,v,w).
+\]
+The targets are \(G\) and \(T\), respectively. Form the bundle map
+\begin{equation}\label{eq:B}
+ \cB=\Alt(P\otimes R):\Lambda^6T\longrightarrow T\otimes G .
+\end{equation}
+Thus on \(x_1,\ldots,x_6\) we sum over \(\sigma\in\mathfrak S_6\)
+with sign \(\sgn(\sigma)\), feeding the first three permuted inputs
+to \(P\) and the last three to \(R\). Alternation, evaluation against
+a dual frame and trace here are ordinary operations on bundles.
+They precede passage to \Cech{} cohomology.
+
+Given a homogeneous endomorphism \(B\) of \(T\), define
+\begin{equation}\label{eq:partial}
+ C_B(x_1,\ldots,x_5)=
+ \sum_\nu (u_\nu^*\otimes\id)\,
+             \cB(x_1,\ldots,x_5,Bu_\nu)
+\end{equation}
+in any local frame \(u_\nu\) with dual \(u_\nu^*\). The tensor
+\(\sum_\nu Bu_\nu\otimes u_\nu^*\) represents \(B\), so the
+contraction glues independently of the frame. For \(n\in N\) choose
+a section \(z\) of \(T\) representing \(n\), and set \(W=(c,c,c,c,z)\).
+As in Section~\ref{sec:cech}, evaluation on \(W\) means the map on
+the cup tensor in this fixed order.
+
+\begin{lemma}\label{lem:360}
+In \(\HU^4(G)\) one has
+\begin{equation}\label{eq:360}
+ \begin{aligned}
+ C_{\id}(W)&=360P_4(n),\\
+ C_{U_x}(W)&=360P_4([x]n),\\
+ C_{v\otimes\phi}(W)&=0\qquad([v]=0),
+ \end{aligned}
+\end{equation}
+where \(x\) is an even cycle and \((v\otimes\phi)(y)=v\phi(y)\).
+\end{lemma}
+
+\begin{proof}
+Call the contracted label \(6\) and let \(j\) be its position in the
+permuted list. If \(1\le j\le3\), the frame sum closes the output of
+\(P\) against one of its own inputs. The result is a scalar trace
+on the remaining two inputs of \(P\), tensored with the independent
+output of \(R\). At least one of these two inputs is \(c\), so that
+scalar has \Cech{} degree one or two in a line. By \eqref{eq:lines}
+it vanishes. This factorization is made after the frame sum and hence
+uses a global scalar map. No individual frame vector has to extend
+to \(U\).
+
+For \(j=4,5,6\) the sum substitutes \(BP\) in the corresponding
+input of \(R\), since \(\sum_\nu Bu_\nu u_\nu^*(y)=By\).
+The triple entering \(P\) has \Cech{} degree two or three.
+In these degrees \(\iota\pi\) acts as the identity on cohomology
+by \eqref{eq:lines}. Thus we may evaluate the subtree by
+\eqref{eq:product}. For \(B=U_x\) its output undergoes one more
+multiplication by \(x\) and projection. Again the projection has no
+effect, and \(|x|\) even gives no additional sign. For
+\(B=v\otimes\phi\) the intermediate scalar \(\phi(P)\) vanishes in
+line cohomology.
+
+It remains to count the signs for the first two maps. Delete label
+\(6\) from the list and write \(\sigma\) for the resulting order of
+the five external labels. The sign in \eqref{eq:B} is
+\((-1)^{6-j}\sgn(\sigma)\). For the product evaluation read the
+leaves from left to right after substituting \(P\) into \(R\).
+The first three leaves of \(\sigma\) move together past \(j-4\)
+single leaves. The reordering rule of Section~\ref{sec:cech}
+gives evaluation sign \((-1)^{3(j-4)}\sgn(\sigma)\).
+In particular, at \(j=5\) the leaf list for
+\((a,b,d,e,6,f)\) is \((e,a,b,d,f)\). Moving the three-leaf block
+past \(e\) supplies the minus sign that cancels the sign of moving
+\(6\) one place. In all three positions the product of the two
+signs is \(+1\). Each contributes \(5!\) terms, giving \(360\).
+The same calculation applies with one \(c\) replaced by \(P_1([x])\)
+in \(C_{\id}\), since the base factor inserted there is even.
+\end{proof}
+
+\begin{proposition}\label{prop:det}
+If \(N\ne0\), then \(\rk T\ge6\), and equality implies
+\eqref{eq:trace}.
+\end{proposition}
+
+\begin{proof}
+Choose \(0\ne n\in N\). By \eqref{eq:groups} and characteristic
+zero, \(360P_4(n)\ne0\), so \(\Lambda^6T\ne0\).
+Suppose \(\rk T=6\). On \(\Lambda^6T\) the sum of the six operations
+inserting \(B\) in one input is multiplication by \(\tr B\).
+Indeed in a basis wedge, each off-diagonal replacement repeats a
+basis vector and the diagonal replacements sum to the trace.
+Compose with \(\cB\) and contract the last label as in
+\eqref{eq:partial}. Writing \(W_i(B)\) for \(W\) with \(B\) applied
+to input \(i\), we get
+\begin{equation}\label{eq:det}
+             (\tr B)C_{\id}(W)
+              = C_B(W)+\sum_{i=1}^5 C_{\id}(W_i(B)).
+\end{equation}
+For \(B=U_x\) its effect on \(c\) is \(P_1([x])\) by
+\eqref{eq:product}, and \(U_x z\) represents \([x]n\) because
+\(L\) is generated by boundaries. Each of the six terms on the right
+therefore gives \(360P_4([x]n)\) by Lemma~\ref{lem:360}.
+For \(B=v\otimes\phi\), \([v]=0\), the image of \(c\) vanishes
+by \(\HU^1(L_0)=0\), and \(v\phi(z)\) represents zero. All terms
+on the right vanish, and \(\tr B=\phi(v)\).
+Since \(n\) was arbitrary, \(S\)-linearity and injectivity of \(P_4\)
+give both identities.
+\end{proof}
+
+For the complement of the top lines this proves \(b\ge6+s\).
+Combining with \eqref{eq:evenrank} yields
+\(h=2(a+b)\ge18+2u\). This establishes the mixed-parity assertions
+of Theorem~\ref{thm:mixed}.
+
+\section{Odd formal dimension and symplectic contraction}\label{sec:odd}
+
+Assume \(H(C)\) has duality, \(D\) is odd, and \(N\ne0\). By
+\eqref{eq:top}, \(q\) is even. Lemma~\ref{lem:gysin} supplies odd
+classes \(n,n'\in N\) with \(nn'\ne0\) of degree \(q\). We use
+both as sections of the odd kernel. The point of adding them to the
+four connecting classes is to reach the sixth exterior power.
+
+\begin{lemma}\label{lem:symp}
+There is a nondegenerate alternating form
+\(\omega:G\otimes G\to L_{D+1}\) given locally by
+\begin{equation}\label{eq:symp}
+             \omega(\delta u,\delta v)=\langle u,\delta v\rangle,
+                         \qquad u,v\in F_0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The right side is read in \(L_D[1]\), to account for the degree
+gained by the first input. Equation~\eqref{eq:adjoint} kills the
+change of \(u\) by a cycle and gives
+\(\langle u,\delta v\rangle=-\langle v,\delta u\rangle\).
+Since \(D\) is odd, the perfect free pairing identifies the two
+parities as shifted duals. On each fiber the radical on \(F_0\)
+of the displayed expression is exactly the set of \(u\) for which
+\(\langle\delta u,v\rangle=0\) for every \(v\in F_0\), namely \(E\).
+The local splitting in \eqref{eq:parity} identifies the quotient
+with \(G[-1]\), proving nondegeneracy.
+\end{proof}
+
+We need contraction to be injective on a cohomology group. Even
+an injection of bundles need not have this property, so we construct
+a splitting.
+
+\begin{lemma}\label{lem:leftinverse}
+Let \(B\) have rank \(2l\) and a perfect alternating form with values
+in a line \(\mathcal L\) over a \(k\)-scheme. For \(j>l\),
+contraction
+\[
+ \Lambda:\ \bigwedge^j B\longrightarrow
+                      \bigwedge^{j-2}B\otimes\mathcal L
+\]
+admits a global left inverse. It respects internal gradings when
+the form is homogeneous of degree zero.
+\end{lemma}
+
+\begin{proof}
+We may suppose \(j\le2l\). Trivialize the line and take local
+symplectic pairs \(p_i,q_i\) with \(\omega(p_i,q_i)=1\).
+Such frames are obtained by choosing a unit pairing locally and
+splitting off its plane repeatedly. Contraction deletes positions
+\(a<b\) with coefficient \((-1)^{a+b-1}\omega(v_a,v_b)\) on a
+decomposable wedge. Let \(L\) be exterior multiplication by
+\(\sum_i p_i\wedge q_i\) with the inverse line twist. This bivector
+with its twist is intrinsic, being the inverse form with sign fixed
+by \(\Lambda L(1)=l\). Thus \(L\Lambda\) acts on \(\bigwedge^j B\)
+with no remaining twist.
+
+In the exterior monomial basis ordered by pairs, operators on distinct
+pairs commute. On an empty, singly occupied or full pair the
+contribution to \(\Lambda L-L\Lambda\) is \(1,0,-1\), respectively.
+Consequently on degree \(j\)
+\begin{equation}\label{eq:comm}
+                         \Lambda L-L\Lambda=(l-j)\id .
+\end{equation}
+Compute first in the standard frame over \(\Q\), with monomials
+orthonormal for the Euclidean inner product. Deleting and adding a
+full pair are transpose operations. Pairing \eqref{eq:comm} with
+\(v\) gives
+\[
+               \|\Lambda v\|^2=\|Lv\|^2+(j-l)\|v\|^2 .
+\]
+For \(j>l\) the rational matrix \(A_j=L\Lambda\) is therefore
+invertible. If its characteristic polynomial is
+\(\sum_{i=0}^d a_i X^i\), then \(a_0\ne0\) and Cayley--Hamilton gives
+\[
+             A_j^{-1}=-a_0^{-1}\sum_{i=1}^d a_i A_j^{i-1}.
+\]
+This rational polynomial works in every local symplectic frame by
+extension of scalars. In particular it defines an inverse globally,
+with no positivity assumption on \(k\). The required bundle map is
+\((L\Lambda)^{-1}L\), where the input line twist cancels that of \(L\).
+\end{proof}
+
+\begin{proposition}\label{prop:odd}
+In odd formal dimension under duality, if \(N\ne0\) then
+\(b\ge12\) and \(a\ge4\). In particular \(h\ge32\).
+\end{proposition}
+
+\begin{proof}
+Write \(b=2l\), and take cycles \(z,z'\) representing the complementary
+odd classes chosen above. By \eqref{eq:wedge},
+\[
+             \xi=c^{\wedge4}\wedge z\wedge z'
+                         \ne0\quad\text{in }\HU^4(\Lambda^6G).
+\]
+Every term of \(\Lambda\xi\) pairs two of the six inputs and wedges
+the rest. Bringing those two together in the cup tensor is justified
+by the flip rule in Section~\ref{sec:cech}. Any pair involving \(c\)
+has values in \(\HU^1(L_{D+1})\) or \(\HU^2(L_{D+1})\), both zero.
+The coefficient of \(\omega(z,z')\) in the line generator has
+polynomial degree \(q-D-1<0\), so it too vanishes. Thus
+\(\Lambda\xi=0\). If \(6>l\), the left inverse of
+Lemma~\ref{lem:leftinverse} induces a left inverse on \(\HU^4\),
+a contradiction. Hence \(b\ge12\). The bottom and top lines lie
+in \(E\), and \eqref{eq:evenrank} gives \(a\ge4\). Now use
+\eqref{eq:ranks}.
+\end{proof}
+
+\section{Even formal dimension and the ideal of the unit}\label{sec:even}
+
+Assume duality and \(D\) even. This time \(q\) is odd, so \(N\ne0\)
+and the product into \(H^q(A)\) pairs \(M\) and \(N\) perfectly.
+Every polynomial can be transferred across this pairing. Since \(M\)
+contains the unit, it follows that
+\begin{equation}\label{eq:ann}
+             \ann_S N=\ann_S M=\ker(S\to M)=:I .
+\end{equation}
+The ideal \(I\) is homogeneous, proper and of finite colength. In
+particular \(\sqrt I=\fm\).
+
+\subsection*{The only possible small ranks}
+
+The free pairing of Lemma~\ref{lem:lift} is now perfect on each
+parity separately. On \(U\) we obtain a perfect pairing
+\begin{equation}\label{eq:EG}
+ E\otimes G\longrightarrow L_{D+1},\qquad
+             (e,\delta u)\longmapsto\langle e,u\rangle
+                    \quad (u\in F_0).
+\end{equation}
+Indeed \(E=\im\delta_1\) locally. For \(v\in F_1\),
+\(\langle\delta v,u\rangle=\langle v,\delta u\rangle\), so the
+orthogonal complement of \(E\) in \(F_0\) is \(\ker\delta_0=E\).
+This holds on fibers by local splitting. The quotient \(F_0/E\)
+pairs perfectly with \(E\), which gives \eqref{eq:EG} after shifting
+by one in the second variable. In particular \(a=b=m/2\).
+
+Let \(t\in F_0\) be the unique chosen basis vector in degree \(D\).
+Use \(T=\ker p_t\) for the complement of the line generated by
+\(\delta t\) in Lemma~\ref{lem:splittings}. If \(h<32\), then
+\(h=4b\) gives \(b\le7\), whereas
+Proposition~\ref{prop:det} gives \(b-1\ge6\). Hence
+\begin{equation}\label{eq:only}
+                a=b=7,\qquad m=14,\qquad \rk T=6 .
+\end{equation}
+We work under \eqref{eq:only} until the contradiction at the end
+of the section.
+
+\subsection*{Controlling every column}
+
+The trace identities apply directly to boundaries in \(T\). They
+miss the boundary \(\delta t\), which generates the line removed
+in forming \(T\). The following argument recovers that column by
+representing the trace itself under \eqref{eq:EG}.
+
+\begin{proposition}\label{prop:ideal}
+The even differential satisfies
+\begin{equation}\label{eq:ideal}
+                            \delta F_0\subset IF_1 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For each basis vector \(w\ne t\) of \(F_0\) we have
+\(p_t(\delta w)=0\) by construction. Restricting each coordinate
+functional of \(F_1\) to \(T\) and applying \eqref{eq:trace} to
+\(\delta w\) puts every coefficient in \(\ann_S N=I\).
+
+The trace of the bundle multiplication defines a degree-zero map
+\[
+       \rho:E\longrightarrow L_0,\qquad
+       \rho(x)=\tfrac16\tr\bigl(\pi\mu(x,\iota-)\bigr).
+\]
+For every global cycle \(x\) in \(E\), \(\rho(x)\) acts on \(N\)
+as \([x]\) by \eqref{eq:trace}. Thus \(\rho(\one)=1\), since it is
+constant and \(N\ne0\), and \(\rho(\delta F_1)\subset I\).
+Via \eqref{eq:EG} the map \(\rho\) times the generator of \(L_{D+1}\)
+is represented by a section \(g\in(\Gamma G)^{D+1}\).
+It is a polynomial cycle. As \(D+1>q\), it has a polynomial
+primitive \(u_0\in F_0^D\) with \(\delta u_0=g\).
+
+Suppress the generators of the value lines in comparisons of
+polynomial coefficients. For every \(v\in F_1\), \eqref{eq:adjoint}
+and \eqref{eq:EG} give
+\begin{equation}\label{eq:topcolumn}
+        \langle v,g\rangle=\langle\delta v,u_0\rangle
+                               =\rho(\delta v)\in I .
+\end{equation}
+The free odd pairing is perfect over \(S\), hence \(g\in IF_1\).
+Also \(\langle\one,u_0\rangle=\rho(\one)=1\).
+Every generator below degree \(D\) pairs to zero with \(\one\)
+by degree, whereas the coefficient of \(\langle\one,t\rangle\)
+is a nonzero constant by fiber duality. Thus \(u_0=\lambda t+u'\)
+with \(\lambda\in k^\times\) and \(u'\) supported on the other
+generators. We already know \(\delta u'\in IF_1\). Subtracting it
+from \(g\) proves the claim for \(t\) as well.
+\end{proof}
+
+\subsection*{Relations with independent primitives}
+
+A relation \(f\in I\) admits a primitive \(y\in F_1\) with
+\(\delta y=f\one\). To count those relations whose primitives must
+survive in the fiber, put
+\begin{equation}\label{eq:J}
+ J=\{f\in S:f\one=\delta y\ \text{for some }y\in\fm F_1\}.
+\end{equation}
+This is a homogeneous ideal, and \(\fm I\subset J\subset I\).
+The first inclusion follows by multiplying arbitrary primitives
+by elements of \(\fm\). We give the count with \(r\) variables for
+use again in Section~\ref{sec:higher}.
+
+\begin{lemma}\label{lem:primitives}
+For the free model over \(r\) variables, suppose \eqref{eq:ideal}
+holds, \(I=\ker(S\to M)\) has finite colength, and
+\(\rk\delta_1<m=\rk F_0\) over the fraction field of \(S\).
+Then \(\dim_k I/J\ge r\).
+\end{lemma}
+
+\begin{proof}
+Suppose \(d<r\) homogeneous representatives span \(I/J\), and let
+\(Q\subset I\) be their ideal. We first show that some prime
+\(\fp\subsetneq\fm\) contains \(Q\). Work over \(S_{\fm}\).
+Otherwise \(QS_{\fm}\) has radical \(\fm S_{\fm}\). Take the
+homological Koszul complex on the \(d\) representatives, with terms
+in degrees \(0\le j\le d\). Its homology is annihilated by \(Q\),
+since exterior multiplication by each symbol is a homotopy for
+multiplication by its entry. It follows that every homology module
+vanishes after inverting any \(t_i\).
+
+Apply to the free terms the augmented \Cech{} complex on the
+variables, obtained by localizing at \(\fm\) the complex
+\[
+ S\longrightarrow\bigoplus_i S_{t_i}\longrightarrow
+ \bigoplus_{i<j}S_{t_it_j}\longrightarrow\cdots
+ \longrightarrow S_{t_1\cdots t_r}.
+\]
+Here the unlocalized term is in degree \(p=0\). Use total degree
+\(p-j\) and differential \(d_{\rm C}+(-1)^p d_{\rm Kos}\).
+Taking Koszul homology first leaves only \(p=0\), since localization
+is exact. In particular total degree zero gives
+\(S_{\fm}/QS_{\fm}\ne0\). Taking \Cech{} cohomology first leaves
+only \(p=r\) on each free term. Indeed augmentation removes the
+empty-support summand of \eqref{eq:lines}, and exactly the same
+monomial contraction works in \(r\) variables before localization.
+All remaining total degrees are at least \(r-d>0\). Both filtrations
+are finite, a contradiction. Contracting a prime from \(S_{\fm}\)
+now gives the desired \(\fp\).
+
+Set \(R=(S/\fp)_{\fm}\), a local domain of positive dimension, and
+write \(\fm_R,I_R\) for the image ideals. Since \(\sqrt I=\fm\)
+we have \(I_R\ne0\), and \(I=Q+J\) implies that images of elements
+of \(J\) generate \(I_R\). For homogeneous \(f\in J\) take a
+homogeneous \(y\in\fm F_1\) as in \eqref{eq:J}. Multiplication
+\(H_y=\mu(y,-)\) has entries in \(\fm\), and the odd degree of
+\(y\) gives
+\begin{equation}\label{eq:null}
+             \delta H_y+H_y\delta=f\mu(\one,-).
+\end{equation}
+On \(F_0\) the first term takes values in \(\delta_1 F_1\), and
+the second takes values in \(\fm IF_0\) by \eqref{eq:ideal}.
+Since \(\mu(\one,-)\) is an automorphism of \(F_0\), we have
+\(fF_0\subset\delta_1 F_1+\fm IF_0\).
+
+Pass to \(B=\operatorname{coker}(\delta_1:F_1\otimes_S R\to
+F_0\otimes_S R)\). We obtain \(I_RB\subset\fm_R I_R B\).
+The module \(I_R B\) is finite, so Nakayama's lemma gives \(I_R B=0\).
+Indeed a finite generating column would be fixed by a matrix with
+entries in \(\fm_R\), and the determinant of the identity minus
+that matrix is a unit. Inverting a nonzero element of \(I_R\)
+forces \(\delta_1\) to be surjective over the fraction field of \(R\).
+But every minor of size \(1+\rk_S\delta_1\) vanishes as a polynomial
+over \(S\), hence also in \(R\). This contradicts surjectivity.
+\end{proof}
+
+In \eqref{eq:only}, \(\im\delta_1=E\) off the origin, so the rank
+is seven. Concretely, all minors of order eight vanish, while the
+surjection in the proof would have rank fourteen. We may therefore
+choose five homogeneous elements \(f_i\in I\) independent modulo
+\(J\), with \(\delta y_i=f_i\one\). The \(y_i\) have positive odd
+degree because \(I\subset\fm\) and all weights are positive and even.
+
+\begin{lemma}\label{lem:pairs}
+For any such list of length \(r\), the \(\bar y_i\) are independent
+in \(F_1/\fm F_1\), and the \(\binom r2\) products
+\(\bar y_i\bar y_j\), \(i<j\), together with \(\bar\one\) are
+independent in \(F_0/\fm F_0\).
+\end{lemma}
+
+\begin{proof}
+A linear combination of the \(y_i\) lying in \(\fm F_1\) puts
+the corresponding combination of the \(f_i\) in \(J\). Thus the
+residues of the \(y_i\) are independent. The classes \(\bar f_i\)
+in \(I/\fm I\) are independent since \(\fm I\subset J\).
+By \eqref{eq:ideal}, \(\delta_0\) induces a linear map
+\[
+ F_0/\fm F_0\longrightarrow IF_1/\fm IF_1
+          \cong (I/\fm I)\otimes_k(F_1/\fm F_1).
+\]
+The chain rule and graded symmetry give
+\[
+ \delta\mu(y_i,y_j)=f_i\mu(\one,y_j)-f_j\mu(\one,y_i).
+\]
+Consequently the image of \(\bar y_i\bar y_j\) is
+\(\bar f_i\otimes\bar y_j-\bar f_j\otimes\bar y_i\).
+These vectors are independent by extending the two independent
+lists to bases and reading the \(i,j\) coefficient for \(i<j\).
+The nonzero unit maps to zero.
+\end{proof}
+
+\subsection*{A four-form on five generators}
+
+Let \(Y=\operatorname{span}_k\{\bar y_1,\ldots,\bar y_5\}\).
+In the fourteen-dimensional even part of \(H(C)\), let \(W\) be the
+span of the unit and the ten pair products. By Lemma~\ref{lem:pairs}
+we have \(\dim W=11\). The top pairing on the even part is
+nondegenerate, so \(\dim W^\perp=3\). Its restriction to \(W\)
+must have rank at least
+\begin{equation}\label{eq:minrank}
+                         11-\dim W^\perp=8 .
+\end{equation}
+
+On the ten products, the pairing is induced from the alternating
+four-form on \(Y\) taking \(v_1,\ldots,v_4\) to the oriented top
+coefficient of \(v_1v_2v_3v_4\). This uses the associative product
+in the fiber and the odd parity of \(Y\). Contraction of a volume
+form identifies \(Y\) with \(\Lambda^4Y^*\). For a nonzero four-form
+take its corresponding vector as the last basis vector. In that basis
+the form is a multiple of the volume form on the first four
+coordinates. On \(\Lambda^2Y\) it pairs each of the six pairs
+from these coordinates with its complement, and the four pairs
+using the last vector lie in the radical. Its rank is six. The zero
+form gives rank zero.
+
+There is still the possibility of gaining two ranks from the unit
+row and column. Fix \(i<j\) and choose \(\ell\) distinct from both.
+Apply \eqref{eq:adjoint} to the even vector \(\mu(y_i,y_j)\) and
+the odd vector \(y_\ell\). In polynomial coefficients this gives
+\begin{equation}\label{eq:unitrow}
+\begin{aligned}
+ f_\ell\langle\mu(y_i,y_j),\one\rangle
+     &=-f_i\langle\mu(\one,y_j),y_\ell\rangle\\
+     &\phantom{={}}+f_j\langle\mu(\one,y_i),y_\ell\rangle .
+\end{aligned}
+\end{equation}
+Modulo \(\fm I\) only the constant terms of the three coefficients
+matter. Independence of \(\bar f_\ell,\bar f_i,\bar f_j\) forces
+\(\langle\mu(y_i,y_j),\one\rangle_0=0\), where the subscript denotes
+the constant coefficient. This is exactly the fiber pairing with
+the unit, including when \(|y_i|+|y_j|=D\). The unit also pairs
+to zero with itself since \(D>0\). Thus the rank on \(W\) is at
+most six, contradicting \eqref{eq:minrank}. This proves
+Theorem~\ref{thm:main} in even formal dimension.
+
+\section{The Euler trace and cohomology in one parity}\label{sec:euler}
+
+We give the free flag estimate in the grading of \eqref{eq:notation}.
+The argument uses the signed interchange underlying Walker's total
+rank bound \cite{Walker} and the Euler characteristic estimate for
+free flags of VandeBogert \cite[Theorem~4.15]{VB}. The positive weights
+allow a direct induction with the Koszul complex.
+
+Let \(P\) be a finite graded free differential \(S\)-module on an
+ordered homogeneous basis such that each differential uses only
+earlier generators. Such a basis gives a free flag in the sense of
+\cite{ABI}. Assume \(H(P)\) is finite-dimensional. Define
+\[
+ \chi(P)=\sum_i(-1)^i\dim_k H^i(P),\qquad
+ \sigma(x\otimes y)=(-1)^{|x||y|}y\otimes x
+\]
+on the tensor square over \(S\), and put
+\(\theta(P)=\sum_i(-1)^i\tr(\sigma\mid H^i(P\otimes_S P))\).
+The tensor differential commutes with \(\sigma\). Filtering the first
+factor by the ordered basis exhibits successive quotients that are
+shifts of \(P\), proving finiteness.
+
+\begin{proposition}\label{prop:euler}
+For \(r\) variables of any of the indicated weights,
+\begin{equation}\label{eq:euler}
+ \theta(P)=2^r\chi(P),\qquad
+ 2^r|\chi(P)|\le\dim_k H(P\otimes_S P)
+                    \le(\rk_S P)\dim_k H(P).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For a short exact sequence \(0\to P'\to P\to P''\to0\) in this
+class, split on underlying graded modules, filter \(P\otimes P\)
+by zero, at most one, and at most two quotient factors. The middle
+quotient is
+\((P'\otimes P'')\oplus(P''\otimes P')\), and \(\sigma\) interchanges
+these summands, giving trace zero. Every term has finite cohomology
+by the flag filtration. Alternating trace is additive in the long
+exact sequences, by splitting each term into the image from the
+preceding term and the quotient mapping to the next image. Thus
+\(\theta(P)=\theta(P')+\theta(P'')\).
+
+For this proof give \(P[j]\) the shifted differential
+\((-1)^j d_P\). The identification
+\[
+ P[j]\otimes P[j]\longrightarrow(P\otimes P)[2j],\qquad
+ x[j]\otimes y[j]\longmapsto(-1)^{j|x|}(x\otimes y)[2j]
+\]
+commutes with differentials and carries interchange to
+\((-1)^j\sigma\), by expanding \((|x|+j)(|y|+j)\).
+Hence \(\theta(P[j])=(-1)^j\theta(P)\).
+In \(K\otimes_S K\) replace the second set of exterior generators
+by their differences from the first set. These differences are
+closed and the first set resolves \(k\). The resulting cohomology
+is exterior on \(r\) odd differences, each negated by interchange.
+Every monomial contributes \(+1\) to alternating trace, so
+\(\theta(K)=2^r\).
+
+If \(H(P)\ne0\), choose a nonzero class of largest degree \(j\).
+Map \(K[j]\) to \(P\) by sending its bottom generator to a cycle for
+that class. Extend in increasing exterior degree. For an exterior
+generator of the free basis corresponding to a nonempty subset \(J\),
+the prescribed image of its differential is a cycle of degree
+\(j+1+\sum_{i\in J}(w_i-1)>j\), so a primitive exists. The resulting
+map is injective on cohomology. Its cone \(P'\) has one fewer
+cohomology dimension and has a free flag by placing the shifted
+source after the target. Its quotient by \(P\) is \(K[j-1]\).
+Thus
+\[
+ \theta(P')=\theta(P)-(-1)^j2^r,\qquad
+ \chi(P')=\chi(P)-(-1)^j .
+\]
+For \(H(P)=0\) the tensor square is acyclic by the flag filtration.
+Induction proves the equality in \eqref{eq:euler}. Since
+\(\sigma^2=1\), the absolute value of its alternating trace is at
+most the total dimension, and the filtration of the first factor
+gives the upper bound.
+\end{proof}
+
+Applied to \(F\), whose rank is \(h\), this yields
+\begin{equation}\label{eq:ratio}
+             h\ge 2^r\frac{|\dim_k M-\dim_k N|}
+                                {\dim_k M+\dim_k N}.
+\end{equation}
+In particular \(N=0\) implies \(h\ge2^r\). For \(r=5\) this
+completes Theorems~\ref{thm:main} and~\ref{thm:mixed} together with
+Sections~\ref{sec:cech}--\ref{sec:even}. For \(A=k\) the fiber
+is an exterior algebra with zero differential, of dimension \(32\),
+so equality is attained.
+
+For perspective, when \(r=5\) and both parities occur, write \(L,S'\)
+for the larger and smaller of their dimensions. The right side of
+\eqref{eq:ratio} exceeds \(30\) precisely for \(L>31S'\), which
+suffices by evenness of \(h\). For an odd-dimensional duality base
+it is zero. In particular this argument alone gives no information
+in the case of Section~\ref{sec:even}.
+
+\section{Projective classes and their numerical limits}\label{sec:projective}
+
+For five weights \(w_i=2\), the graded kernels descend to bundles on
+\(\mathbb P^4\). It is natural to ask whether their ranks and Chern
+classes already exclude \eqref{eq:only}. We give the calculation for
+the equality example and compare it with virtual classes at \(h=28\).
+The use of intermediate cohomology to study bundles on a punctured
+spectrum goes back to Horrocks \cite{Horrocks}.
+
+\subsection*{The two twists}
+
+Use degree \(d\) for even degree \(2d\) and for odd degree \(2d+1\)
+in the respective parity modules. In either convention a generator
+indexed by \(d\) gives \(\cO(-d)\). Denote the sheaves associated to
+\(F_0,F_1,E,G\) by \(F^+,F^-,E_0,G_0\). Localizing and taking the
+degree-zero part is exact. The even differential preserves the new
+index and the odd differential raises it by one. Thus in \(K^0(\mathbb P^4)\)
+equation~\eqref{eq:parity} gives
+\begin{equation}\label{eq:projective}
+ [F^+]=[E_0]+[G_0],\qquad [F^-]=[G_0]+[E_0(1)] .
+\end{equation}
+Write \(t^d=[\cO(-d)]\) here, and \(H=c_1(\cO(1))\). For
+\(B=\sum_d m_dt^d\) the total Chern class and twisted Euler
+characteristic are
+\begin{equation}\label{eq:chern}
+ c(B)=\prod_d(1-dH)^{m_d}\pmod{H^5},\qquad
+ \chi(B(u))=\sum_d m_d\binom{u-d+4}{4}.
+\end{equation}
+The Chern formula uses multiplicativity in a short exact sequence.
+For a line \(\cO(v)\), \eqref{eq:lines} in the corresponding
+homogeneous part counts nonnegative monomials when \(v\ge0\),
+none for \(-4\le v\le-1\), and all-negative ones in degree four
+when \(v\le-5\). The last number is \(\binom{-v-1}{4}\), giving the
+polynomial binomial convention in \eqref{eq:chern} for every integer.
+
+\subsection*{The Koszul and virtual profiles}
+
+For \(A=k\) take \(F=K\). Set
+\(W=\ker(\cO^5\xrightarrow{(t_1,\ldots,t_5)}\cO(1))\).
+On a chart splitting the coordinate row, its exterior contraction
+has kernel \(\Lambda^j W\) in degree \(j\), before the generator
+twist. Hence
+\[
+ E_0=\cO\oplus(\Lambda^2W)(-1)\oplus\cO(-3),\qquad
+ G_0=W\oplus(\Lambda^3W)(-1).
+\]
+Here \(\det W=\cO(-1)\). The row sequence gives
+\([\Lambda^jW]=\binom5j[\cO]-[(\Lambda^{j-1}W)(1)]\) by the
+filtration with one quotient line. Equivalently the two exterior
+terms in the filtration come from taking zero or one factor in
+that line. Using the recurrence for \(j=1,2\) and
+\([E_0]+[G_0]=1+10t+5t^2\) gives
+\[
+ \begin{aligned}
+ {[E_0]}&=-4+10t+t^{-1}+t^3,\\
+ {[G_0]}&=5-t^{-1}+5t^2-t^3 .
+ \end{aligned}
+\]
+After removing the unit and the top line the two ranks are six and
+eight.
+
+For comparison take formal fiber dimensions \(1,7,12,7,1\) in degrees
+\(0,7,8,9,16\), respectively. Consider the Laurent polynomials
+\begin{equation}\label{eq:virtual}
+\begin{aligned}
+ {[F^+]}&=1+12t^4+t^8, & [F^-]&=7t^3+7t^4,\\
+ e(t)&=-t-t^2-t^3+6t^4+t^5+t^6+t^7+t^8, &
+ g(t)&=t^8e(t^{-1}).
+\end{aligned}
+\end{equation}
+Direct addition gives \(e+g=[F^+]\) and \(g+t^{-1}e=[F^-]\)
+even before passing to \(K^0\). The twist in \(g\) expresses
+\eqref{eq:EG}, whose value line becomes \(\cO(-8)\) after the
+odd degree is adjusted. Removing \(1\) from \(e\) and \(t^8\)
+from \(g\) leaves virtual rank six on each side. The Euler
+polynomials take integral values at every integer by \eqref{eq:chern}.
+Expanding the Chern factors gives the following coefficients of \(H^i\).
+
+\begin{center}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Profile & Class & Rank & \(c_1\) & \(c_2\) & \(c_3\) & \(c_4\)\\
+\midrule
+Koszul & \(E_0\) & 8 & \(-12\) & 62 & \(-180\) & 315\\
+       & \(G_0\) & 8 & \(-8\)  & 27 & \(-50\)  & 61\\
+\addlinespace
+Virtual & \(e\) & 7 & \(-44\) & 840 & \(-9080\) & 60640\\
+        & \(g\) & 7 & \(-12\) & 72 & \(-200\) & 480\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Thus the identities of classes, the duality twist, rank truncation
+and the integer Euler tests are compatible with this smaller profile.
+No bundles or differential realizing \eqref{eq:virtual} are asserted
+to exist. Theorem~\ref{thm:main} excludes such a duality fiber.
+In particular \eqref{eq:projective} loses the information carried
+by the alternating product on the actual connecting classes.
+
+\section{Higher differentials and the scope of the result}\label{sec:examples}
+
+In the filtration of \(C\) by at most \(p\) exterior generators,
+\(d_A\) preserves \(p\) and the transgression lowers it by one.
+Consequently
+\[
+ E_1=H(A)\otimes_k\Lambda(e_1,\ldots,e_5),\qquad
+ E_2=\Tor^S_*(H(A),k),
+\]
+with total degree on the right equal to internal degree minus
+homological degree in the graded Koszul resolution. Walker's theorem
+\cite{Walker} gives total dimension at least \(32\) on \(E_2\).
+Indeed \(H(A)\) is nonzero of finite length over the regular local
+ring \(S_{\fm}\), and localizing preserves its Tor with the residue
+field. The passage to \(E_\infty\) gives \(h\le\dim_k E_2\).
+The examples below distinguish the possible loss on later pages
+from changes in the hypotheses of the problem.
+
+\begin{example}[A principal extension with nonzero second differential]
+\label{ex:principal}
+Add a fifth closed letter to the example of \cite[Example~1.3]{PW4}.
+In degree one take
+\[
+ A=\Lambda(x_0,x_1,x_2,x_3,y),\qquad dx_i=0,\qquad dy=x_0x_1.
+\]
+The triple Massey product
+\(\langle[x_0],[x_0],[x_1]\rangle\) has representative
+\(\pm x_0y\). Boundaries in degree two and the indeterminacy
+\([x_0]H^1(A)+H^1(A)[x_1]\) have no \(y\)-component, so zero is
+excluded and \(A\) is nonformal. Take
+\(de_{ij}=x_ix_j\) for \(ij=02,03,12,13\) and \(de_5=0\).
+The same Massey product still excludes zero in the extension,
+since the five nonzero differentials on degree-one generators are
+independent and none contains \(y\).
+
+The two correction terms in
+\begin{equation}\label{eq:d2}
+ d\bigl(x_0e_{12}e_{13}+yx_2e_{13}-yx_3e_{12}\bigr)
+                         =-2yx_1x_2x_3
+\end{equation}
+cancel the entire part of exterior degree one. The leading term
+is a \(d_1\)-cycle and cannot be hit by \(d_1\), which would require
+base degree \(-1\). The right side is closed and nonzero modulo
+base boundaries and \(\sum_{ij}[x_ix_j]H^2(A)\).
+Indeed degree-two cycles have \(y\)-part in the span of \(yx_0,yx_1\).
+To avoid \(x_0\) in such a product one would have to multiply
+\(yx_1\) by a form already containing \(x_1\). Boundaries have no
+\(y\)-part. Thus \eqref{eq:d2} detects a nonzero \(d_2\).
+
+For the dimension calculation write \(d=d_0+d_1'\) on the
+\(2^{10}\) exterior monomials, using the base and transgression
+terms. The rank of the induced differential on \(H(d_0)\) is
+\[
+ \rk\begin{pmatrix}d_0&0\\ d_1'&d_0\end{pmatrix}-2\rk d_0 .
+\]
+Projection of the block image to the first component gives
+\(\im d_0\), with kernel \(\im d_0+d_1'(\ker d_0)\) in the second.
+This proves the formula. In the subset basis, differentiating the
+letter at position \(j\) carries sign \((-1)^{j-1}\) before sorting.
+Rational elimination gives \(\rk d_0=128\), block rank \(396\),
+and \(\rk d=292\). Subtracting twice each successive differential
+rank gives
+\[
+                  \dim E_1=768,\qquad \dim E_2=488,\qquad h=440 .
+\]
+\end{example}
+
+\begin{example}[A triangular extension]\label{ex:twisted}
+Amann's construction \cite[equation~(13)]{Amann} starts here with
+two closed degree-one generators \(a,b\) and adds five degree-one
+generators with
+\[
+                  de_1=ab,\qquad de_i=ae_{i-1}\quad(2\le i\le5).
+\]
+The repeated \(a\) gives \(d^2=0\). On monomials in \(b,e_1,\ldots,e_5\)
+the differential is \(a\) times the degree-zero derivation sending
+each letter to its predecessor and \(b\) to zero. Indeed the Leibniz
+sign is canceled by moving \(a\) to the front. The summand already
+containing \(a\) is killed. In the ordered subset basis the matrix
+takes each subset to the sum obtained by moving one occupied index
+down one step into a vacant position. Its ranks in degrees zero
+through six are \(0,5,12,17,12,5,0\), giving
+\(128-2\cdot51=26\) cohomology classes. Here \(de_2\) already
+involves \(e_1\). In particular contraction with the first new
+letter fails to anticommute with \(d\) on \(e_2\), whereas all such
+contractions anticommute with a principal differential.
+\end{example}
+
+\begin{example}[Two Koszul copies with even cohomology]\label{ex:cone}
+The distinction between differential modules and resolutions
+\cite{ABI} also occurs with cohomology in one parity. For context,
+Iyengar and Walker \cite[Corollary~4.7]{IW} constructed small
+semifree differential modules in characteristic different from
+two. The total rank theorems in characteristic two for modules
+\cite{VW} and for differential modules with a projective flag
+\cite{VBtwo} concern a different coefficient field.
+
+Here is a five-variable variation on the contraction construction
+of \cite{IW}. Take \(|t_i|=2\) and two copies \(aK,bK\) with
+\(|a|=0,\ |b|=4\). Write \(\iota_i\) for exterior contraction
+with the dual of \(e_i\), and set \(Q=\iota_3\iota_2\iota_1\).
+On \(P=aK\oplus bK\) put
+\[
+                  d_P(ax)=a\,dx+b\,Qx,\qquad d_P(bx)=b\,dx .
+\]
+The shift gives the extra term degree one. The contractions
+anticommute, so \(dQ+Qd=0\) for \(d=\sum t_i\iota_i\).
+Ordering the \(b\) copy first and each copy by increasing exterior
+degree gives a free flag. The sequence with submodule \(bK\) and
+quotient \(aK\) has zero connecting map, since it would send degree
+zero to degree one. Thus \(H(P)\) has one class in each of degrees
+zero and four. The variables act trivially for degree reasons.
+
+Filtering \(P\otimes_S K\) by the exterior degree of the last
+factor gives a Tor page of dimension \(2\cdot32=64\).
+Augmentation to \(P/\fm P\) is a quasi-isomorphism by the flag.
+Only \(Q\) from the \(a\) copy to the \(b\) copy remains. The four
+monomials containing the specified triple have distinct nonzero
+images, so the derived fiber has dimension \(64-2\cdot4=56\).
+A principal CDGA model over \(S\) for \(P\) would have \(H^2(A)=0\).
+Each \(a_i\) would be exact, and subtracting its primitive from
+\(e_i\) would make all five letters closed, giving dimension \(64\).
+Thus even cohomology alone neither forces degeneration for a free
+flag nor supplies a principal realization.
+\end{example}
+
+\begin{example}[Different annihilators]\label{ex:square}
+Take \(A=k\{1,t,z\}\) with \(|t|=2,\ |z|=1\), zero differential
+and square-zero positive ideal. Use \(t,0,0,0,0\) as transgressions
+of weight two. Here \(t_1N=0\) and \(t_1\one=t\ne0\) in \(H(A)\).
+Multiplication by \(t\) has rank one. Equation~\eqref{eq:gysin}
+and four closed letters give \(h=2(3-1)2^4=64\). The top is a line
+but \(z\) pairs trivially with every degree-one class.
+
+In general at \(\rk T=6\), \eqref{eq:trace} makes
+\(M/\ann_M N\) cyclic over \(S\), generated by the unit.
+The example shows why identifying \(\ann_S N\) with \(I\)
+requires a further argument from the hypotheses on the base.
+We make no rank-six assertion for this example. Above rank six
+there is a second difficulty. A projection onto the seventh coordinate
+has trace one and acts by zero, under the sum of slot actions, on
+the wedge of the first six coordinates. Thus the determinant step
+in \eqref{eq:det} does not extend directly.
+\end{example}
+
+\section{Ternary products in arbitrary rank}\label{sec:higher}
+
+We prove Theorem~\ref{thm:higher}. Let \(r\ge5\), and in this
+section abbreviate
+\[
+           s=s_r=\lfloor(r-1)/2\rfloor,\qquad p=2s+1,\qquad d=r-1 .
+\]
+The notation \(s\) here is independent of the top multiplicity in
+Theorem~\ref{thm:mixed}. The constructions of Section~\ref{sec:model}
+already apply to \(r\) variables. The Laurent support calculation
+places top \Cech{} degree at \(d\). Lines have zero cohomology in
+degrees \(1,\ldots,d-1\), and the proof of \eqref{eq:groups} now
+gives isomorphisms in those degrees and an injection \(P_d\).
+Both the product formula \eqref{eq:product} and its permutation rule
+hold through degree \(d\). In particular the exterior nonvanishing
+argument in \eqref{eq:wedge} works with \(d\) copies of \(c\).
+
+\subsection*{Contractions indexed by trees}
+
+Take \(d\) copies of \(c\). If \(r\) is odd, append a section \(z\)
+of \(T\) representing \(n\in N\). If \(r\) is even use just the
+copies of \(c\). In either case there are \(p\) external inputs,
+denoted together by \(W\). Write \(\eta=n\) in the odd case and
+\(\eta=1\) in the even case.
+
+Using the maps of Section~\ref{sec:trace}, form the unnormalized
+alternation
+\begin{equation}\label{eq:trees}
+ \cB_s=\Alt(P^{\otimes(s-1)}\otimes R):
+ \Lambda^{3s}T\longrightarrow T^{\otimes(s-1)}\otimes G .
+\end{equation}
+The \(s\) ordered triples of slots will be called vertices. The
+last vertex, with map \(R\), is the root. Label the inputs by
+\(1,\ldots,p\) followed by the \(s-1\) internal labels
+\(p+1,\ldots,p+s-1\). Contract output \(i\) of the \(T\)-factors
+with input \(p+i\). Explicitly, sum over a local frame index for
+each such input and evaluate the corresponding output against the
+dual frame element. As in \eqref{eq:partial}, each contraction is
+intrinsic. Denote the resulting map on the \(p\) external inputs
+by \(C^{(s)}\).
+
+For a permuted list of labels, draw an arrow from each non-root
+vertex \(i\) to the vertex whose triple contains \(p+i\). There are
+\(s-1\) arrows. Every vertex other than the root has one outgoing
+arrow, and a connected diagram is a tree directed towards the root.
+The order within triples orders the children of each vertex.
+In a tree the external labels in the fully substituted product
+are its leaves, read from left to right.
+
+\begin{lemma}\label{lem:sign}
+For a connected diagram, the sign of the permutation of all \(3s\)
+labels equals the sign of its leaf order on the \(p\) external labels.
+\end{lemma}
+
+\begin{proof}
+For one vertex the lists coincide. For \(s>1\), simultaneous
+renumbering of non-root vertices and their output labels preserves
+the full sign. Indeed exchanging two triples changes the sign by
+\((-1)^9=-1\), and exchanging the corresponding output labels
+changes it by \(-1\) again. This does not alter the leaf order.
+Permuting external names multiplies both signs by the same sign.
+
+Choose a non-root vertex with no internal child. By these operations
+put its triple first and name its leaves \(1,2,3\) in that order.
+Its output label \(p+1\) occurs in position \(4+j\) of the permuted
+list, where \(j\) counts the intervening slots after the first triple.
+Deleting the output label in both the reference and permuted lists
+changes the relative sign by
+\[
+                (-1)^{(p+1)+(4+j)}=(-1)^j ,
+\]
+because \(p\) is odd. Move the first three entries of the permuted
+list into the gap left by this label. They pass \(j\) entries, a
+sign \((-1)^{3j}\), canceling the preceding change. The triple is
+now consecutive in both lists. Compress it to one new leaf in both.
+Passing a block of length three across any entry has the sign of
+passing a single leaf, so compression preserves the relative sign.
+The compressed lists describe the tree with that vertex replaced
+by a leaf. Its leaf sign is also unchanged by compression, since
+the original three leaves were consecutive in the tree order.
+Induction proves the assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:alltrace}
+If \(B_r\ne0\), then \(\rk T\ge3s\), and equality implies
+\eqref{eq:generaltrace}.
+\end{proposition}
+
+\begin{proof}
+First consider a component of a diagram disjoint from the root,
+with \(v\) vertices. Each of its \(v\) outputs is contracted within
+that component. Exactly \(v\) of its \(3v\) slots are internal, so
+it has \(2v\) external inputs and its value is scalar. This is a
+global scalar tensor after the frame sums. Reordering the cup factors
+to group the components gives at most a sign. At most one external
+input is a section, and
+\[
+                         1\le2v-1\le2v\le2(s-1)<d .
+\]
+The scalar belongs to intermediate line cohomology and vanishes.
+The same argument applies if an endomorphism is inserted on any
+one of the slots, since it does not change the \Cech{} degrees.
+
+For a tree, a proper subtree with \(v\ge1\) vertices has \(2v+1\)
+leaves, between \(3\) and \(p-2\). This follows by subtracting
+its \(v-1\) internal edges from \(3v\). Its \Cech{} degree is
+positive and less than \(d\), as at most one leaf is a section.
+Consequently every projection followed by reinclusion on an
+internal edge acts identically in the relevant cohomology. Repeated
+use of \eqref{eq:product} evaluates the tree to \(P_d(\eta)\) times
+the sign of the leaf order. By Lemma~\ref{lem:sign} this sign cancels
+the alternation sign. Thus
+\begin{equation}\label{eq:treevalue}
+                    C^{(s)}(W)=\kappa_s P_d(\eta),
+\end{equation}
+where \(\kappa_s\) is the number of connected permutations.
+It is positive, since one can start with a triple of leaves and
+successively combine the preceding output with two new leaves.
+It is nonzero in \(k\). Taking \(n\ne0\) for odd \(r\), or the unit
+for even \(r\), proves that \(\Lambda^{3s}T\ne0\).
+
+At rank \(3s\) apply the top exterior power identity of
+\eqref{eq:det} to \(\cB_s\) before contraction. On the right there
+is one insertion in each of the \(p\) external slots and one on each
+of the \(s-1\) contracted edges. With \(B=U_x\), an external
+insertion multiplies the underlying class by \([x]\), by
+\eqref{eq:product} and the boundary hypothesis on the removed lines.
+On an internal edge it does so on a proper subtree in intermediate
+cohomology. Projections are harmless there. The inserted class is
+even, so the sign calculation is unchanged. Thus
+\[
+        (\tr U_x)\kappa_s P_d(\eta)=3s\,\kappa_s P_d([x]\eta).
+\]
+For \(B=v\otimes\phi\), \([v]=0\), a \(c\) is killed by the scalar
+map to a line, and the image of an external section is a boundary.
+On an internal edge the scalar evaluation of the proper subtree
+vanishes in intermediate line cohomology. Thus
+\(\phi(v)\kappa_s P_d(\eta)=0\).
+Cancel \(\kappa_s\) and use injectivity of \(P_d\). Varying \(n\)
+proves the identities on \(N\) for odd \(r\). For even \(r\) they
+hold on the unit, hence on all of \(M\) by multiplication.
+\end{proof}
+
+\subsection*{Even formal dimension}
+
+Under duality and with \(D\) even, the pairing \eqref{eq:EG} gives
+\(a=b\), and one top line splits off \(G\). When \(r\) is odd,
+\eqref{eq:top} makes \(q\) odd, so \(N\ne0\) and
+\(\ann_S N=I\) by \eqref{eq:ann}. When \(r\) is even,
+\(\ann_S M=I\) by the unit. In either case \(B_r\ne0\) and
+\(\ann_S B_r=I\). Proposition~\ref{prop:alltrace} implies
+\(b\ge3s+1\).
+
+Suppose \(b=3s+1\) and take \(T\) to be exactly the complement
+of the top line. Equation~\eqref{eq:generaltrace} puts the non-top
+columns of \(\delta_0\) in \(IF_1\) by coordinate projection.
+For the top column take \(\rho(x)=\tr U_x/(3s)\). This map sends
+\(\one\) to \(1\) and sends \(\delta F_1\) into \(I\) because
+it acts on \(B_r\) as \([x]\). Its representative under
+\eqref{eq:EG} again has degree \(D+1>q\). The calculation in
+\eqref{eq:topcolumn} gives a boundary in \(IF_1\) whose primitive
+has nonzero top coefficient. This proves \eqref{eq:ideal} in
+the present rank.
+
+Here \(\rk\delta_1=a=b<m=2b\), so Lemmas~\ref{lem:primitives}
+and~\ref{lem:pairs} imply
+\[
+                        1+\binom r2\le m=6s+2 .
+\]
+For \(r=2s+2\) the left side minus the right is \(s(2s-3)>0\)
+when \(s\ge2\). For \(r=2s+1\) it is \(2s^2-5s-1\), positive
+at \(s=3\) and strictly increasing thereafter. Thus the pair count
+alone gives a contradiction for every \(r\ge6\). The sole remaining
+rank \(r=5\) is excluded by the four-form calculation in
+Section~\ref{sec:even}. We conclude
+\[
+              b\ge3s+2,\qquad h=4b\ge12s+8
+                  =\begin{cases}6r+2 & r\ \text{odd},\\
+                                  6r-4 & r\ \text{even}.
+                    \end{cases}
+\]
+
+\subsection*{Odd formal dimension}
+
+Now let \(D\) be odd and \(N\ne0\). The two lines in \(E\) leave
+a summand with \(P_2(1)\ne0\), so \(a\ge4\). The form of
+Lemma~\ref{lem:symp} on \(G\) still takes values in \(L_{D+1}\).
+If \(r\) is odd then \(q\) is even. Adjoin to the \(r-1\) copies
+of \(c\) two sections representing complementary odd classes of
+total degree \(q\). The exterior product is nonzero by the product
+rule. Its contraction vanishes because a pair containing \(c\)
+lands in intermediate line cohomology, and the two sections pair
+with polynomial degree \(q-D-1<0\). Lemma~\ref{lem:leftinverse}
+in exterior degree \(r+1\) yields \(b\ge2(r+1)\).
+
+If \(r\) is even, \(q\) is odd. Use one section representing the
+top class of the base with the \(r-1\) copies of \(c\). The
+nonzero exterior product has degree \(r\), and every contracted pair
+involves \(c\). Thus \(b\ge2r\) by the same left inverse.
+In the two cases \(h=2(a+b)\) is at least \(4r+12\) and \(4r+8\),
+respectively. Equation~\eqref{eq:ratio} supplies the assertion
+for \(N=0\). This completes the proof of Theorem~\ref{thm:higher}.
+
+\section{Companion calculations and verification scope}\label{sec:verification}
+
+The companion script \texttt{verify\_toral\_rank\_five\_pd.py} uses
+integers, rational arithmetic and sparse matrices in subset bases.
+For a differential on an exterior algebra it expands the Leibniz
+rule on each monomial, sorts the result with its exterior sign and
+eliminates the resulting columns over \(\Q\). In particular it
+recomputes the page dimensions, the representative and target
+quotient of \eqref{eq:d2}, the seven Jordan ranks, the two-copy
+contraction and the square-zero example of Section~\ref{sec:examples}.
+
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt,topsep=4pt]
+\item The \Cech{} matrices cover all \(32\) negative supports.
+For four connecting classes with zero, one or two sections, the
+script tests all orders and binary bracketings, giving
+\(32{,}040\) sign tests. The \(720\) permutations in
+\eqref{eq:partial} give signed contributions \(0,0,0,120,120,120\)
+by position. There are \(1{,}116\) determinant tests and \(1{,}296\)
+tests of the partial trace on elementary matrices.
+
+\item A separate exterior calculation sums over all \(16\) odd
+monomials on five letters as frame directions and obtains \(360\)
+times the top monomial. With two more exterior letters it tests
+insertion of their even product at each of the six positions.
+For \eqref{eq:trees} the script fixes the external label order and
+enumerates every placement of the internal labels. For \(s=1,2,3,4,5\)
+the placement counts are \(1,6,72,1320,32760\), of which
+\(1,3,24,330,6552\) are trees. It compares the two signs for trees
+and checks the component sizes otherwise. The dimension comparisons
+are tested for every \(5\le r\le100\).
+
+\item The symplectic matrices test \eqref{eq:comm} on all exterior
+monomials in even ranks through \(12\) and compute the ranks of
+contraction in degree six. At rank \(12\) the domain has dimension
+\(924\) and the image dimension \(495\). The pairing tests include
+the ten independent tensors, the three distinct indices in
+\eqref{eq:unitrow} and all \(243\) four-forms in five variables
+with coefficients in \(\{-1,0,1\}\).
+
+\item The projective calculations recompute all four Chern rows
+and test the Euler identities at \(37\) twists from \(-18\) to
+\(18\). The degree calculations cover \(243\) weight profiles in
+\(\{2,4,6\}^5\) and the lengths and top degrees of \(243\) monomial
+complete intersections with exponents in \(\{1,2,3\}^5\).
+The Koszul tests include \(800\) contraction and exterior multiplication
+comparisons and \(1{,}024\) checks of the pairing sign.
+\end{itemize}
+
+Each of the \(78\) named negative controls presents a false assertion
+or invalid input and requires rejection at the specified test.
+The universal theorems are proved in the text. In particular, the
+bundle constructions, passage to cohomology, ideal argument and
+induction on arbitrary trees are mathematical arguments beyond
+these finite calculations. The proofs have not been formalized
+in a proof assistant.
+
+\section*{Author contributions and use of AI}
+
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+
+\bibitem{APbounds}
+C.~Allday and V.~Puppe,
+\doi{10.1007/BFb0072811}{Bounds on the torus rank},
+in \emph{Transformation Groups, Pozna\'n 1985},
+Lecture Notes in Math. \textbf{1217}, Springer, Berlin, 1986, 1--10.
+
+\bibitem{AP}
+C.~Allday and V.~Puppe,
+\doi{10.1017/CBO9780511526275}{\emph{Cohomological Methods in Transformation Groups}},
+Cambridge Stud. Adv. Math. \textbf{32}, Cambridge Univ. Press,
+Cambridge, 1993.
+
+\bibitem{Amann12}
+M.~Amann,
+Cohomological consequences of (almost) free torus actions,
+\href{https://arxiv.org/abs/1204.6276}{arXiv:1204.6276} (2012).
+
+\bibitem{Amann}
+M.~Amann,
+Counter-examples to a generalised toral rank conjecture,
+\href{https://arxiv.org/abs/2011.13411}{arXiv:2011.13411} (2020).
+
+\bibitem{AZ}
+M.~Amann and L.~Zoller,
+\doi{10.1016/j.matpur.2023.02.002}{The toral rank conjecture and variants of equivariant formality},
+\emph{J. Math. Pures Appl.} (9) \textbf{173} (2023), 43--95.
+
+\bibitem{ABI}
+L.~L.~Avramov, R.-O.~Buchweitz and S.~B.~Iyengar,
+\doi{10.1007/s00222-007-0041-6}{Class and rank of differential modules},
+\emph{Invent. Math.} \textbf{169} (2007), no.~1, 1--35.
+
+\bibitem{FHT}
+Y.~F\'elix, S.~Halperin and J.-C.~Thomas,
+\doi{10.1007/978-1-4613-0105-9}{\emph{Rational Homotopy Theory}},
+Grad. Texts in Math. \textbf{205}, Springer, New York, 2001.
+
+\bibitem{FOT}
+Y.~F\'elix, J.~Oprea and D.~Tanr\'e,
+\doi{10.1093/oso/9780199206513.001.0001}{\emph{Algebraic Models in Geometry}},
+Oxford Grad. Texts Math. \textbf{17}, Oxford Univ. Press, Oxford, 2008.
+
+\bibitem{Hal}
+S.~Halperin,
+\doi{10.1017/CBO9781107359925.015}{Rational homotopy and torus actions},
+in \emph{Aspects of Topology}, London Math. Soc. Lecture Note Ser.
+\textbf{93}, Cambridge Univ. Press, Cambridge, 1985, 293--306.
+
+\bibitem{Hal87}
+S.~Halperin,
+\doi{10.5802/aif.1112}{Le complexe de Koszul en alg\`ebre et topologie},
+\emph{Ann. Inst. Fourier (Grenoble)} \textbf{37} (1987), no.~4, 77--97.
+
+\bibitem{Horrocks}
+G.~Horrocks,
+\doi{10.1112/plms/s3-14.4.689}{Vector bundles on the punctured spectrum of a local ring},
+\emph{Proc. London Math. Soc.} (3) \textbf{14} (1964), no.~4, 689--713.
+
+\bibitem{IW}
+S.~B.~Iyengar and M.~E.~Walker,
+\doi{10.4310/ACTA.2018.v221.n1.a4}{Examples of finite free complexes of small rank and small homology},
+\emph{Acta Math.} \textbf{221} (2018), no.~1, 143--158.
+
+\bibitem{PW4}
+Q.~Peng and P.~Wu,
+\emph{Halperin's Toral Rank Conjecture in Rank Four},
+preprint, December 2026,
+\doi{10.5281/zenodo.25132063}{doi:10.5281/zenodo.25132063}.
+
+\bibitem{Puppe}
+V.~Puppe,
+\doi{10.1515/GMJ.2009.369}{Multiplicative aspects of the Halperin--Carlsson conjecture},
+\emph{Georgian Math. J.} \textbf{16} (2009), no.~2, 369--379.
+
+\bibitem{Ustinovskiy}
+Yu.~M.~Ustinovskii,
+\doi{10.1134/S0001434611070273}{Toral rank conjecture for moment-angle complexes},
+\emph{Math. Notes} \textbf{90} (2011), nos.~1--2, 279--283.
+
+\bibitem{VB}
+K.~VandeBogert,
+Flagged perturbations and anchored resolutions,
+\href{https://arxiv.org/abs/2408.02749}{arXiv:2408.02749} (2024).
+
+\bibitem{VBtwo}
+K.~VandeBogert,
+Carlsson's conjecture and the generalized total rank conjecture in characteristic two,
+\href{https://arxiv.org/abs/2607.22844}{arXiv:2607.22844} (2026).
+
+\bibitem{VW}
+K.~VandeBogert and M.~E.~Walker,
+\doi{10.1215/00127094-2024-0027}{The total rank conjecture in characteristic 2},
+\emph{Duke Math. J.} \textbf{174} (2025), no.~2, 287--312.
+
+\bibitem{Walker}
+M.~E.~Walker,
+\doi{10.4007/annals.2017.186.2.6}{Total Betti numbers of modules of finite projective dimension},
+\emph{Ann. of Math.} (2) \textbf{186} (2017), no.~2, 641--646.
+
+\bibitem{WPcsymp}
+P.~Wu and Q.~Peng,
+\emph{The Toral Rank Conjecture for \(c\)-Symplectic Spaces through Dimension 16 and Rank 6},
+preprint, December 2026,
+\doi{10.5281/zenodo.25132266}{doi:10.5281/zenodo.25132266}.
+
+\bibitem{Zoller}
+L.~Zoller,
+\doi{10.1007/s00031-019-09525-8}{New bounds on the toral rank with applications to cohomologically symplectic spaces},
+\emph{Transform. Groups} \textbf{25} (2020), no.~2, 625--644.
+
+\end{thebibliography}
+\end{document}

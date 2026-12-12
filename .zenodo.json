@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-13",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "access_right": "open",
   "license": "CC-BY-4.0",
   "creators": [
@@ -16,7 +16,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "Every closed orientable manifold admitting an almost-free action of a five-dimensional torus has total rational Betti number at least 32. More generally, let A be a nonnegatively graded unital commutative differential graded algebra over a field of characteristic zero with connected, finite-dimensional cohomology. A principal extension by five odd generators whose differentials are closed elements of A of positive even degree has total cohomology dimension at least 32 whenever the fiber has Poincaré duality. Duality of the fiber is equivalent to duality of the base. The bound is sharp in arbitrary weights. In odd formal dimension, a nonzero primitive exterior class bounds the rank of a symplectic kernel bundle. In even formal dimension, a partial trace of two alternating ternary products forces the entries of one differential into the ideal of relations of the unit in the only possible smaller case. Five primitives then yield ten independent pair products whose top pairing contradicts the rank bound for a four-form in five variables. Without duality the rank-five bound is at least 18 plus twice the top multiplicity when the base has odd cohomology, and at least 32 otherwise. Contractions along ternary trees give linear bounds for Poincaré duality fibers in every rank at least five.",
+  "description": "Every closed orientable manifold admitting an almost-free action of a five-dimensional torus has total rational Betti number at least 32. More generally, let A be a nonnegatively graded unital commutative differential graded algebra over a field of characteristic zero with connected, finite-dimensional cohomology. A principal extension by five odd generators whose differentials are closed elements of A of positive even degree has total cohomology dimension at least 32 whenever the fiber has Poincaré duality. Duality of the fiber is equivalent to duality of the base. The bound is sharp in arbitrary weights. In odd formal dimension, a nonzero primitive exterior class bounds the rank of a symplectic kernel bundle. In even formal dimension, a partial trace of the six-variable alternation of a tensor product of two trilinear maps forces the entries of one differential into the ideal of relations of the unit in the only possible smaller case. Five primitives then yield ten independent pair products whose top pairing contradicts the rank bound for a four-form in five variables. Without duality the rank-five bound is at least 18 plus twice the top multiplicity when the base has odd cohomology, and at least 32 otherwise. Contractions along ternary trees give linear bounds for Poincaré duality fibers in every rank at least five.",
   "keywords": [
     "toral rank conjecture",
     "Poincaré duality",

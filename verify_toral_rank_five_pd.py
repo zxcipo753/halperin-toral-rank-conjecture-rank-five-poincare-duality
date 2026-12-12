@@ -1,4 +1,4 @@
-"""Exact finite checks for Five transgressions and Poincare duality.
+"""Exact finite checks for Halperin's Toral Rank Conjecture in Rank Five for Poincare Duality Spaces.
 
 A sparse vector is a dictionary, a linear map a list of image columns.
 All input is internal.  A negative control must hit its specified test.
@@ -131,7 +131,9 @@ def differential(images, n, odd=True):
 
 def check_d(n, images, principal=None):
     for i, v in images.items():
+        need(0 <= i < n, "out-of-range generator index")
         for a in v:
+            need(0 <= a < (1 << n), "out-of-range image mask")
             need(size(a) == 2, "non-quadratic degree-one differential")
             need(a < (1 << i), "non-triangular Sullivan order")
             if principal is not None and i >= principal:
@@ -177,7 +179,7 @@ def check_examples():
     ind.extend(multiply({m: 1}, a) for m in cycles for a in trans.values())
     need(rank(ind + [target]) == 1 + rank(ind), "higher target survives quotient")
     bet = betti(d, 10)
-    need(bet == bet[::-1] and sum(bet) == totals[-1], "duality in principal example")
+    need(bet == bet[::-1] and sum(bet) == totals[-1], "Betti symmetry in principal example")
     twist = {1 + i: mon(0, i) for i in range(1, 6)}
     dt = check_d(7, twist)
     jordan = differential({i: mon(i - 1) for i in range(1, 6)}, 6, False)
@@ -190,6 +192,7 @@ def check_examples():
     weights = [3] * 6
     degrees = [sum(weights[i] for i in indices(m)) for m in range(64)]
     need(2 not in degrees and max(degrees) == 18 and len(degrees) == 64, "weighted exterior")
+    reject("out-of-range generator index", check_d, 3, {3: mon(0, 1)})
     reject("non-quadratic degree-one differential", check_d, 3, {2: mon(0)})
     reject("non-triangular Sullivan order", check_d, 4, {2: mon(1, 3)})
     reject("nonzero differential square", check_d, 5, {3: mon(0, 1), 4: mon(2, 3)})
@@ -245,7 +248,7 @@ def order_sign(seq, odd_sections):
 
 
 def trees(seq):
-    # (Cech degree, parity before connecting, sign from iterating (7)).
+    # (Cech degree, parity before connecting, sign from iterating connecting-product rule).
     if len(seq) == 1:
         yield (int(seq[0] < 4), int(seq[0] >= 4), 1)
         return
@@ -287,6 +290,7 @@ def check_signs():
         missed_block += a * order_sign(labels[:j] + labels[j + 1:], 1)
         need(a == b, "contraction sign")
         need(2 <= sum(i < 4 for i in labels[:3]) <= 3, "intermediate projection range")
+    need(tree_count == 32040, "parenthesized sign test count")
     need(counts == [120] * 6 and contributions == [0, 0, 0, 120, 120, 120], "slot counts")
     need(missed_block == 120, "deleted-label sensitivity")
     wrong("delete internal label without moving block", missed_block, sum(contributions))
@@ -327,6 +331,7 @@ def contraction_trace():
             ext = sum(det6(inserted(seq, j, row) + (r,)) for j in range(5) if seq[j] == col)
             need(trace_part == out_part + ext, "partial trace rule")
             partial += 1
+    need(test_count == 1116 and partial == 1296, "determinant and partial trace counts")
     wrong("trace normalized by five", 6 * 360, 5 * 360)
     wrong("omit output action in partial trace", det6(tuple(range(6))), 0)
     wrong("seventh independent vector satisfies top trace", det6(tuple(range(6))),
@@ -353,15 +358,18 @@ def compose_symp(m, l, lower_first):
 
 def check_symplectic():
     table = []
+    comm_checks = 0
     for l in range(1, 7):
         for m in range(1 << (2 * l)):
             comm = add(compose_symp(m, l, False), compose_symp(m, l, True), -1)
             need(comm == scale({m: 1}, l - size(m)), "Lefschetz commutator")
+            comm_checks += 1
         domain = list(masks(2 * l, 6))
         r = rank(symplectic(m, l, True) for m in domain)
         table.append((2 * l, len(domain), r))
         if l < 6:
             need(r == len(domain), "degree six injection")
+    need(comm_checks == 5460, "symplectic commutator count")
     need(table[-1] == (12, 924, 495), "degree six boundary")
     lag = sum(1 << (2 * j) for j in range(6))
     need(not symplectic(lag, 6, True) and size(lag) == 6, "primitive boundary vector")
@@ -400,15 +408,20 @@ def four_rank(form):
 def check_pairings():
     need(rank(pair_columns(5)) == 10, "ten independent products")
     need(rank(pair_columns(4)) == 6, "only four primitives")
+    unit_row_checks = 0
     for i, j in combinations(range(5), 2):
         for l in set(range(5)) - {i, j}:
-            need(rank([{k: 1} for k in (l, i, j)]) == 3, "third primitive independence")
+            # Coefficient matrix for c_ij f_l + c_jl f_i - c_il f_j = 0 in I / mI.
+            need(rank([{l: 1}, {i: 1}, {j: -1}]) == 3, "third primitive independence")
+            unit_row_checks += 1
+    need(unit_row_checks == 30, "unit-row index count")
     count = 0
     basis = list(masks(5, 4))
     for v in product((-1, 0, 1), repeat=5):
         form = {m: a for m, a in zip(basis, v) if a}
         need(four_rank(form) == (6 if form else 0), "rank of alternating four-form")
         count += 1
+    need(count == 243, "four-form test count")
     # Why the zero unit row matters.  Include a hyperbolic pair between a unit
     # and one of the four radical directions of a rank-six form.
     block = [{i: 1} for i in range(6)] + [{10: 1}, {}, {}, {}, {6: 1}]
@@ -528,12 +541,15 @@ def interior(m, i):
 def check_koszul():
     contraction = [[interior(m, i) for m in range(32)] for i in range(5)]
     exterior = [[wedge(1 << i, m) for m in range(32)] for i in range(5)]
+    homotopy_checks = 0
     for i, j, m in product(range(5), range(5), range(32)):
         a = act(contraction[i], exterior[j][m])
         b = act(exterior[j], contraction[i][m])
         need(add(a, b) == ({m: 1} if i == j else {}), "polynomial primitive homotopy")
         need(not add(act(contraction[i], contraction[j][m]),
                      act(contraction[j], contraction[i][m])), "Koszul square coefficients")
+        homotopy_checks += 1
+    need(homotopy_checks == 800, "Koszul homotopy check count")
     values = (1, -2, 3, 4, -7)
     d = []
     for m in range(32):
@@ -544,10 +560,14 @@ def check_koszul():
     need(rank(d) == 16, "Koszul rank off origin")
     need([rank(d[i] for i in range(32) if size(i) % 2 == j)
           for j in range(2)] == [8, 8], "two Koszul ranks")
-    for i, j in product(range(32), repeat=2):
-        left = multiply(d[i], {j: 1}).get(31, 0)
-        right = multiply({i: 1}, d[j]).get(31, 0)
-        need(left + parity(size(i)) * right == 0, "chain pairing sign")
+    pairing_checks = 0
+    for var in range(5):
+        for i, j in product(range(32), repeat=2):
+            left = multiply(contraction[var][i], {j: 1}).get(31, 0)
+            right = multiply({i: 1}, contraction[var][j]).get(31, 0)
+            need(left + parity(size(i)) * right == 0, "chain pairing sign")
+            pairing_checks += 1
+    need(pairing_checks == 5120, "Koszul pairing check count")
     # A mixed higher differential in a two-copy module with even homology.
     q = [act(contraction[2], act(contraction[1], v)) for v in contraction[0]]
     for i, j in product(range(5), range(32)):
@@ -580,8 +600,9 @@ def check_koszul():
     wrong("unsigned Euler trace on differences", sum(signed), 32)
     wrong("suspension fixes trace", parity(1) * 32, 32)
     wrong("Euler difference sees both parities with same sign", 32 * abs(1 - 1), 32 * 2)
-    print("Koszul homotopies 800, pairing tests 1024, cone rank", rank(q),
-          "derived fibre", 64 - 2 * rank(q), "signed Euler trace 32")
+    print("Koszul homotopies", homotopy_checks, "pairing tests", pairing_checks,
+          "cone rank", rank(q), "derived fibre", 64 - 2 * rank(q),
+          "signed Euler trace", sum(a * a for a in signed))
 
 
 def check_degree_tests():
@@ -598,15 +619,20 @@ def check_degree_tests():
         need(all(hist[j] == hist[d - j] for j in hist), "complementary exterior weights")
         need(sum(hist[j] for j in hist if j % 2) == 16, "balanced Euler halves")
         cases += 1
+    need(cases == 243, "weight profile count")
+    ci_cases = 0
     for exps in product((1, 2, 3), repeat=5):
-        socle = tuple(a - 1 for a in exps)
+        monomials = list(product(*(range(x) for x in exps)))
+        degs = [2 * sum(m) for m in monomials]
+        top = max(degs)
         length = 1
         for a in exps:
             length *= a
-        top = 2 * sum(socle)
+        need(degs.count(top) == 1, "unique complete-intersection top class")
         need(top + 5 == sum(2 * a - 1 for a in exps), "weighted top identity")
-        need(length == sum(1 for _ in product(*(range(x) for x in exps))),
-             "finite colength")
+        need(length == len(monomials), "finite colength")
+        ci_cases += 1
+    need(ci_cases == 243, "monomial complete intersection count")
     # The nonzero ideal cannot vanish at a nonmaximal coordinate prime.
     def surviving(m, n):
         return [i for i in range(n) if not (1 << i) & m]
@@ -616,11 +642,11 @@ def check_degree_tests():
     wrong("zero polynomial degree gives strict lowering", 1 - 0 < 0, True)
     wrong("top obstruction appears before fifth Cech degree", min(5 - i for i in range(5)), 0)
     wrong("lift obstruction survives above base top", 4 + 5 + 1 <= 4, True)
-    print("Weight profiles", cases, "monomial complete intersections", 3 ** 5)
+    print("Weight profiles", cases, "monomial complete intersections", ci_cases)
 
 
 def direct_alternation():
-    # Compute (8) in the ordinary exterior algebra on seven letters.
+    # Compute the six-slot partial-trace construction in the exterior algebra on seven letters.
     # The seven-letter frame consists of 64 odd monomials. Sparsity permits skipping
     # frame vectors that cannot survive the coefficient projection.
     orders = list(permutations(range(6)))
@@ -780,7 +806,7 @@ def main():
     check_chern()
     check_koszul()
     check_degree_tests()
-    need(len(rejected) >= 40, "negative control budget")
+    need(len(rejected) == 79, "negative control budget")
     print("Distinct named semantic negative controls rejected", len(rejected))
     for name in sorted(rejected):
         print("rejected", name)

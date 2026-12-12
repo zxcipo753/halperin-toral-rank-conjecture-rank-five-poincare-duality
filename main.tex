@@ -53,9 +53,9 @@ generators over a field of characteristic zero whenever the fiber has
 Poincar\'e duality. There is no restriction on the formal dimension or
 on the degrees of the transgressions. In odd formal dimension we detect
 a primitive exterior class in the cohomology of a symplectic bundle on
-punctured affine space. In even formal dimension a partial trace of two
-alternating trilinear products forces five independent primitives in
-the only possible smaller case. Their ten pair products contradict
+punctured affine space. In even formal dimension a partial trace of the six-variable
+alternation of a tensor product of two trilinear maps forces five
+independent primitives in the only possible smaller case. Their ten pair products contradict
 duality by a rank calculation for a four-form. We also obtain bounds
 without duality and linear bounds for duality fibers in higher ranks.
 \end{abstract}
@@ -106,7 +106,7 @@ is a line and multiplication \(H^i\otimes H^{D-i}\to H^D\) is
 perfect for every \(i\).
 
 \begin{theorem}[Rank five with Poincar\'e duality]\label{thm:main}
-Let \(k\) have characteristic zero and let \(A\) be a CDGA over \(k\)
+Let \(k\) be a field of characteristic zero and let \(A\) be a CDGA over \(k\)
 with \(H^0(A)=k\) and \(\dim_k H(A)<\infty\). For five closed
 elements \(a_i\in A^{w_i}\), with the \(w_i\ge2\) even, form
 \begin{equation}\label{eq:principal}
@@ -139,8 +139,9 @@ Poincar\'e duality spaces in the usual finite CW setting of the
 conjecture. The explicit model formulation covers more general spaces.
 
 \begin{corollary}[Almost-free actions of the five-torus]\label{cor:action}
-Every connected rational Poincar\'e duality space \(X\) admitting an
-almost-free \(T^5\)-action satisfies
+Every connected finite CW complex \(X\) whose rational cohomology is a
+Poincar\'e duality algebra and which admits an almost-free
+\(T^5\)-action satisfies
 \begin{equation}\label{eq:topological}
                        \dim_{\Q}H^*(X;\Q)\ge32 .
 \end{equation}
@@ -166,13 +167,17 @@ of the circle factors transgressing to the polynomial generators.
 Indeed the restriction at \(t_i=0\) is the exterior model of \(T\),
 and \(K\) is acyclic in positive degrees. Choose a rational model
 \(S\to A\) of the classifying map, representing the five pulled-back
-classes by cocycles. The pullback theorem over the simply connected
-base \(BT\) identifies a model of the total space with
-\(A\otimes_S K\) \cite{FHT,FOT}. Equivalently the derived tensor
-product with \(\Q\) over \(S\) is computed by the relative Sullivan
-resolution \(K\). The simple connectivity used here is that of \(BT\).
-Neither simple connectivity nor nilpotence of \(X\) is required
-\cite{AZ,PW4}.
+classes by cocycles. Factoring the principal \(T^5\)-bundle
+\(ET\times X\to B\) as five iterated principal circle bundles, each
+stage has a cochain model given by adjoining an exterior generator
+transgressing to the corresponding degree-two cocycle, as verified by
+comparing the algebraic and topological Gysin sequences. Equivalently,
+the pullback theorem over the simply connected base \(BT\) identifies a
+rational model of the total space with \(A\otimes_S K\) \cite{FHT,FOT},
+computing the derived tensor product with \(\Q\) over \(S\) via the
+relative Sullivan resolution \(K\). The simple connectivity used here
+is that of \(BT\). Neither simple connectivity nor nilpotence of \(X\)
+is required \cite{AZ,PW4}.
 
 For an almost-free action on a finite CW complex or a closed manifold,
 the rational Borel cohomology is finite-dimensional by the finiteness
@@ -298,10 +303,12 @@ recover the same base parity, and degree \(2\) pairs with itself.
 The determinant argument loses its link between \(M\) and \(N\).
 
 We retain the cohomology products of the connecting classes.
-In odd formal dimension, four copies of the connecting class of the
-unit and two complementary odd classes give a nonzero exterior class
-killed by symplectic contraction. A global left inverse in degrees
-above the middle forces \(b\ge12\). In even formal dimension the
+In odd formal dimension with nonzero odd base cohomology, four copies
+of the connecting class of the unit and two complementary odd classes
+give a nonzero exterior class killed by symplectic contraction. A global
+left inverse in degrees above the middle forces \(b\ge12\).
+Section~\ref{sec:euler} handles the remaining case \(N=0\). In even
+formal dimension the
 kernels pair with each other. Alternating two ternary products and
 contracting one slot gives \eqref{eq:trace}, leaving only \(a=b=7\)
 below the desired bound. We show that every entry of the even
@@ -1195,6 +1202,21 @@ to zero with itself since \(D>0\). Thus the rank on \(W\) is at
 most six, contradicting \eqref{eq:minrank}. This proves
 Theorem~\ref{thm:main} in even formal dimension.
 
+\begin{remark}
+Once Proposition~\ref{prop:ideal} yields \(\delta F_0\subset IF_1\),
+strict adjointness \eqref{eq:adjoint} and perfection of the even pairing
+also give \(\delta F_1\subset IF_0\), hence \(\delta F\subset IF\). It
+follows directly that \(J=\fm I\), and the induced map
+\(\partial_I\colon H(C)\to(I/\fm I)\otimes_k H(C)\) is an odd
+derivation. Pairing \(\partial_I\) with functionals dual to \(r\)
+minimal generators of \(I\) produces \(r\) odd derivations \(D_i\) of
+\(H(C)\) satisfying \(D_i(\bar y_j)=\delta_{ij}\one\), which forces
+linear independence of all \(2^r\) square-free monomials in the
+\(\bar y_j\) and hence \(\dim_k H(C)\ge 2^r\). This supplies an
+independent confirmation of the contradiction in even formal dimension
+without using the four-form rank bound.
+\end{remark}
+
 \section{The Euler trace and cohomology in one parity}\label{sec:euler}
 
 We give the free flag estimate in the grading of \eqref{eq:notation}.
@@ -1388,7 +1410,14 @@ Virtual & \(e\) & 7 & \(-44\) & 840 & \(-9080\) & 60640\\
 Thus the identities of classes, the duality twist, rank truncation
 and the integer Euler tests are compatible with this smaller profile.
 No bundles or differential realizing \eqref{eq:virtual} are asserted
-to exist. Theorem~\ref{thm:main} excludes such a duality fiber.
+to exist. Indeed, although \eqref{eq:virtual} satisfies the formal
+Laurent, Chern and Euler identities, a genuine subbundle
+\(G_0\hookrightarrow F^-=\cO(-3)^7\oplus\cO(-4)^7\) with
+\(\det G_0=\cO(-12)\) would induce a nonzero map
+\(\cO(-12)\to\Lambda^7 F^-\), which is impossible because every
+summand of \(\Lambda^7 F^-\) has degree at most \(-21\).
+Theorem~\ref{thm:main} excludes any duality fiber with these Betti
+numbers regardless of bundle realization.
 In particular \eqref{eq:projective} loses the information carried
 by the alternating product on the actual connecting classes.
 
@@ -1771,25 +1800,29 @@ the placement counts are \(1,6,72,1320,32760\), of which
 and checks the component sizes otherwise. The dimension comparisons
 are tested for every \(5\le r\le100\).
 
-\item The symplectic matrices test \eqref{eq:comm} on all exterior
-monomials in even ranks through \(12\) and compute the ranks of
-contraction in degree six. At rank \(12\) the domain has dimension
+\item The symplectic matrices test \eqref{eq:comm} on all \(5{,}460\)
+exterior monomials in even ranks through \(12\) and compute the ranks
+of contraction in degree six. At rank \(12\) the domain has dimension
 \(924\) and the image dimension \(495\). The pairing tests include
-the ten independent tensors, the three distinct indices in
-\eqref{eq:unitrow} and all \(243\) four-forms in five variables
-with coefficients in \(\{-1,0,1\}\).
+the ten independent tensors, the coefficient linear-independence check
+for the three distinct indices in \eqref{eq:unitrow}, and all \(243\)
+four-forms in five variables with coefficients in \(\{-1,0,1\}\).
 
 \item The projective calculations recompute all four Chern rows
 and test the Euler identities at \(37\) twists from \(-18\) to
 \(18\). The degree calculations cover \(243\) weight profiles in
-\(\{2,4,6\}^5\) and the lengths and top degrees of \(243\) monomial
-complete intersections with exponents in \(\{1,2,3\}^5\).
-The Koszul tests include \(800\) contraction and exterior multiplication
-comparisons and \(1{,}024\) checks of the pairing sign.
+\(\{2,4,6\}^5\) and enumerate the standard monomial bases, unique top
+degrees and lengths of \(243\) monomial complete intersections with
+exponents in \(\{1,2,3\}^5\). The Koszul tests include \(800\)
+contraction and exterior multiplication comparisons and \(5{,}120\)
+coefficientwise checks of the pairing sign across all five parameter
+variables.
 \end{itemize}
 
-Each of the \(78\) named negative controls presents a false assertion
-or invalid input and requires rejection at the specified test.
+The script enforces exact accumulated assertion counts for every test
+family and rejects \(79\) named negative controls (comprising
+invalid-input, altered-algorithm, false-prediction and arithmetic
+sanity checks), requiring each to fail at its designated test.
 The universal theorems are proved in the text. In particular, the
 bundle constructions, passage to cohomology, ideal argument and
 induction on arbitrary trees are mathematical arguments beyond

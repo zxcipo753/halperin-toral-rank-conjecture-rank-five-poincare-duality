@@ -2,7 +2,7 @@
 
 **Qian Peng** (corresponding author, [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)) and **Peiwei Wu**
 
-Preprint · December 13, 2026 · Version 1.0.0 · [Repository](https://github.com/zxcipo753/halperin-toral-rank-conjecture-rank-five-poincare-duality) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+Preprint · December 13, 2026 · Version 1.1.0 · [Repository](https://github.com/zxcipo753/halperin-toral-rank-conjecture-rank-five-poincare-duality) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Main results
 
@@ -36,7 +36,7 @@ The [companion script](verify_toral_rank_five_pd.py) uses Python 3.8 or later an
 python3 -W error -I -B verify_toral_rank_five_pd.py
 ```
 
-A successful run ends with `PASS`. The calculations use exact integer and rational arithmetic. They cover the alternating and partial trace signs, symplectic and four-form matrices, projective classes, the higher differential and other examples, and ternary trees with up to five vertices. Each of 78 named negative controls must fail at its designated test. Section 11 details the finite ranges. The general proofs are in the manuscript and have not been formalized in a proof assistant.
+A successful run ends with `PASS`. The calculations use exact integer and rational arithmetic. They cover the alternating and partial trace signs, symplectic and four-form matrices, projective classes, the higher differential and other examples, and ternary trees with up to five vertices. The script enforces exact accumulated assertion counts across every test family and requires each of 79 named negative controls to fail at its designated test. Section 11 details the finite ranges. The general proofs are in the manuscript and have not been formalized in a proof assistant.
 
 ## Author contributions and use of AI
 

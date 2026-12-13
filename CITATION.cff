@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the preprint by Qian Peng and Peiwei Wu."
-title: "Halperin's Toral Rank Conjecture in Rank Five for Poincaré Duality Spaces"
+title: "Halperin's Toral Rank Conjecture in Rank Five for Poincaré Duality and General Spaces"
 authors:
   - family-names: Peng
     given-names: Qian
@@ -9,7 +9,7 @@ authors:
   - family-names: Wu
     given-names: Peiwei
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.1.0"
+version: "2.0.0"
 date-released: "2026-12-13"
 repository-code: "https://github.com/zxcipo753/halperin-toral-rank-conjecture-rank-five-poincare-duality"
 license: CC-BY-4.0
@@ -23,7 +23,7 @@ keywords:
   - vector bundles
 preferred-citation:
   type: unpublished
-  title: "Halperin's Toral Rank Conjecture in Rank Five for Poincaré Duality Spaces"
+  title: "Halperin's Toral Rank Conjecture in Rank Five for Poincaré Duality and General Spaces"
   authors:
     - family-names: Peng
       given-names: Qian
@@ -34,5 +34,5 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0008-3096-1669"
   year: 2026
   month: 12
-  version: "1.1.0"
+  version: "2.0.0"
   url: "https://github.com/zxcipo753/halperin-toral-rank-conjecture-rank-five-poincare-duality"

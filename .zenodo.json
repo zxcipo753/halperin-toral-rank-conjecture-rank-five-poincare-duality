@@ -1,9 +1,9 @@
 {
-  "title": "Halperin's Toral Rank Conjecture in Rank Five for Poincaré Duality Spaces",
+  "title": "Halperin's Toral Rank Conjecture in Rank Five for Poincaré Duality and General Spaces",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-13",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "access_right": "open",
   "license": "CC-BY-4.0",
   "creators": [
@@ -16,7 +16,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "Every closed orientable manifold admitting an almost-free action of a five-dimensional torus has total rational Betti number at least 32. More generally, let A be a nonnegatively graded unital commutative differential graded algebra over a field of characteristic zero with connected, finite-dimensional cohomology. A principal extension by five odd generators whose differentials are closed elements of A of positive even degree has total cohomology dimension at least 32 whenever the fiber has Poincaré duality. Duality of the fiber is equivalent to duality of the base. The bound is sharp in arbitrary weights. In odd formal dimension, a nonzero primitive exterior class bounds the rank of a symplectic kernel bundle. In even formal dimension, a partial trace of the six-variable alternation of a tensor product of two trilinear maps forces the entries of one differential into the ideal of relations of the unit in the only possible smaller case. Five primitives then yield ten independent pair products whose top pairing contradicts the rank bound for a four-form in five variables. Without duality the rank-five bound is at least 18 plus twice the top multiplicity when the base has odd cohomology, and at least 32 otherwise. Contractions along ternary trees give linear bounds for Poincaré duality fibers in every rank at least five.",
+  "description": "An almost-free action of a five-torus on a nonempty finite CW complex forces total rational Betti number at least 26. The bound is 28 through top degree 18 and 32 through degree 14. Under rational Poincaré duality the sharp bound 32 holds in every dimension, in particular for closed orientable manifolds. More generally, consider a principal extension of a nonnegatively graded unital commutative differential graded algebra over a field of characteristic zero with nonzero finite-dimensional cohomology. Adjoin five odd generators with closed differentials of arbitrary positive even degrees. Write h for the total cohomology dimension of the extension, D for its top degree and ell for the top degree of the base. Without duality an ordered exterior-square calculation on punctured affine five-space and a seven-input alternation give h >= 26. Integer weights on the exterior filtration and comparisons at the two ends of the free model yield h >= 32 for D <= 14 and h >= 28 for D <= 18 or for odd ell through D <= 20. The full bound 32 also follows if the entries of the even differential are integral over the annihilator of the unit, if a relation gives a primitive acting with equal kernel and image on fiber cohomology after correction by the exterior generators, or if the unit annihilator is not contained in the product of the homogeneous maximal ideal with the ideal of all differential entries. The second criterion uses descent to a hypersurface. For Poincaré duality fibers in rank r >= 5, ternary tree contractions give bounds 6r+2 for odd r and 6r-4 for even r in even formal dimension. In odd formal dimension with nonzero odd base cohomology they give 4r+12 and 4r+8, respectively. For a base with only even cohomology the bound is 2^r without duality.",
   "keywords": [
     "toral rank conjecture",
     "Poincaré duality",

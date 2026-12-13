@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-13",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "access_right": "open",
   "license": "CC-BY-4.0",
   "creators": [
@@ -16,7 +16,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "An almost-free action of a five-torus on a nonempty finite CW complex forces total rational Betti number at least 26. The bound is 28 through top degree 18 and 32 through degree 14. Under rational Poincaré duality the sharp bound 32 holds in every dimension, in particular for closed orientable manifolds. More generally, consider a principal extension of a nonnegatively graded unital commutative differential graded algebra over a field of characteristic zero with nonzero finite-dimensional cohomology. Adjoin five odd generators with closed differentials of arbitrary positive even degrees. Write h for the total cohomology dimension of the extension, D for its top degree and ell for the top degree of the base. Without duality an ordered exterior-square calculation on punctured affine five-space and a seven-input alternation give h >= 26. Integer weights on the exterior filtration and comparisons at the two ends of the free model yield h >= 32 for D <= 14 and h >= 28 for D <= 18 or for odd ell through D <= 20. The full bound 32 also follows if the entries of the even differential are integral over the annihilator of the unit, if a relation gives a primitive acting with equal kernel and image on fiber cohomology after correction by the exterior generators, or if the unit annihilator is not contained in the product of the homogeneous maximal ideal with the ideal of all differential entries. The second criterion uses descent to a hypersurface. For Poincaré duality fibers in rank r >= 5, ternary tree contractions give bounds 6r+2 for odd r and 6r-4 for even r in even formal dimension. In odd formal dimension with nonzero odd base cohomology they give 4r+12 and 4r+8, respectively. For a base with only even cohomology the bound is 2^r without duality.",
+  "description": "An almost-free action of a five-torus on a nonempty finite CW complex forces total rational Betti number at least 28. The bound rises to 30 when the top rational cohomology degree is even or at most 16, and to 32 through degree 14. For rational Poincaré duality spaces, including closed orientable manifolds, the sharp bound 32 holds in every dimension. The algebraic bounds hold for principal extensions in characteristic zero with arbitrary positive even transgression degrees. A minimal free differential flag over five parameters, with nonzero finite-dimensional homology and generator degrees from zero to D, has rank at least 26 without a product and at least 28 for even D. For principal extensions, a top pairing and a seven-input alternation sharpen these estimates. At total dimension 28 the kernel ranks must be six and eight, D must be odd and at least 17, and the induced Pfaffian must be nonconstant. Integral dependence of the even differential entries on the annihilator of the unit, hypersurface descent and a square-zero summand give criteria for 32. For Poincaré duality fibers in rank r ≥ 5, the bounds for odd and even r are respectively 6r+2 and 6r−4 in even formal dimension, and 4r+12 and 4r+8 in odd formal dimension with nonzero odd base cohomology. A base with cohomology concentrated in even degrees gives 2^r without duality.",
   "keywords": [
     "toral rank conjecture",
     "Poincaré duality",

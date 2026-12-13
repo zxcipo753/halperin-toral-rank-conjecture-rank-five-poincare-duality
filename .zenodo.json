@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-13",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "access_right": "open",
   "license": "CC-BY-4.0",
   "creators": [
@@ -16,7 +16,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "An almost-free action of a five-torus on a nonempty finite CW complex forces total rational Betti number at least 28. The bound rises to 30 when the top rational cohomology degree is even or at most 16, and to 32 through degree 14. For rational Poincaré duality spaces, including closed orientable manifolds, the sharp bound 32 holds in every dimension. The algebraic bounds hold for principal extensions in characteristic zero with arbitrary positive even transgression degrees. A minimal free differential flag over five parameters, with nonzero finite-dimensional homology and generator degrees from zero to D, has rank at least 26 without a product and at least 28 for even D. For principal extensions, a top pairing and a seven-input alternation sharpen these estimates. At total dimension 28 the kernel ranks must be six and eight, D must be odd and at least 17, and the induced Pfaffian must be nonconstant. Integral dependence of the even differential entries on the annihilator of the unit, hypersurface descent and a square-zero summand give criteria for 32. For Poincaré duality fibers in rank r ≥ 5, the bounds for odd and even r are respectively 6r+2 and 6r−4 in even formal dimension, and 4r+12 and 4r+8 in odd formal dimension with nonzero odd base cohomology. A base with cohomology concentrated in even degrees gives 2^r without duality.",
+  "description": "An almost-free action of a five-torus on a nonempty finite CW complex forces total rational Betti number at least 28. The bound rises to 30 when the top rational cohomology degree is even or at most 16, and to 32 through degree 14. The sharp bound 32 holds in every dimension on each component with rational Poincaré duality. In particular, it holds for every closed orientable manifold admitting an almost-free action of a five-torus. The algebraic bounds hold for principal extensions in characteristic zero with arbitrary positive even transgression degrees. A minimal free differential flag over five parameters, with nonzero finite-dimensional homology and generator degrees from zero to D, has rank at least 26 without a product and at least 28 for even D. For principal extensions, a top pairing and a seven-input alternation sharpen these estimates. At total dimension 28 the kernel ranks must be six and eight, D must be odd and at least 17, and the induced Pfaffian must be nonconstant. Integral dependence of the even differential entries on the annihilator of the unit, hypersurface descent and a square-zero summand give criteria for 32. For Poincaré duality fibers in rank r ≥ 5, the bounds for odd and even r are respectively 6r+2 and 6r−4 in even formal dimension, and 4r+12 and 4r+8 in odd formal dimension with nonzero odd base cohomology. A base with cohomology concentrated in even degrees gives 2^r without duality.",
   "keywords": [
     "toral rank conjecture",
     "Poincaré duality",

@@ -265,6 +265,12 @@ def pairs(primary):
     return sorted(rows)
 
 
+def valid_debit(b, t, x, debit):
+    # The least guaranteed rank uses the largest feasible common kernel.
+    k0 = x - debit
+    return 0 <= debit <= x and 4 * k0 + t <= b and (k0 == x or 4 * (k0 + 1) + t > b)
+
+
 def grid_primary(L, a, b, cap, metadata):
     results = []
     reserve = 4 if L == 9 or b == 7 else 2
@@ -277,6 +283,7 @@ def grid_primary(L, a, b, cap, metadata):
                 tops = range(1, b - 3) if L == 9 else (0,)
                 for t in tops:
                     R = min(5 * t, a + t - 3 - x) if t else 0
+                    debit = max(0, x - (b - t) // 4) if t else 0
                     for u in range(b - 3):
                         for r in range(1 + min(5 * (g - 1), b + g + v - 3 - u)):
                             c4 = max(15, 15 * g - 5 * r) + 5 * v - b - g - v + 3 + u + r
@@ -293,9 +300,9 @@ def grid_primary(L, a, b, cap, metadata):
                                             sign(p) * (z[7][6 - p] - z[9][5 - p]) * cap[t, R][p - 1]
                                         )
                                 if t:
-                                    score += (z[6][1] - z[8][0]) * max(0, 5 * x - a - b + t + 1)
+                                    score += (z[6][1] - z[8][0]) * debit
                                 margins.append(score)
-                            results.append((g, u, v, r, x, t, tuple(margins)))
+                            results.append(((g, u, v, r, x, t, tuple(margins)), debit))
     return sorted(results)
 
 
@@ -324,9 +331,12 @@ def grid_independent(L, a, b, cap):
             q = b + h - n - 3
             bottom = 15 * g - min(15 * (g - 1), 5 * r)
             counts = [g, u, 5 * g + v - r, 0, bottom + 5 * v - q, 0, 0, 0, x]
+            debit = 0
             if t:
                 counts[7] = max(0, 4 * t + 3 + x - a)
                 counts.append(t)
+                k0 = max(k for k in range(x + 1) if 4 * k + t <= b)
+                debit = x - k0
             scores = []
             for z in WEIGHTS:
                 if len(z) != len(counts):
@@ -339,17 +349,16 @@ def grid_independent(L, a, b, cap):
                     for i, amount in enumerate(cap[t, 5 * t - counts[7]]):
                         cells[9][4 - i] -= amount
                         cells[7][5 - i] -= amount
-                    gain = 5 * x - min(5 * x, m - 1 - t)
-                    cells[8][0] -= gain
-                    cells[6][1] -= gain
-                # Lower substitutions may be negative after a debit. Only the
-                # signed linear functional is used on these formal vectors.
+                    cells[8][0] -= debit
+                    cells[6][1] -= debit
+                # The unprescribed row 6 starts at zero and has signed sum
+                # zero. Its formal entries may go negative, unlike cell (8,0).
                 total = [0, 0]
                 for j, row in enumerate(cells):
                     for p, value in enumerate(row):
                         total[(j + p) % 2] += value * z[j][p]
                 scores.append(total[0] - total[1] - max(map(max, z)) * m)
-            out.append((g, u, v, r, x, t, tuple(scores)))
+            out.append(((g, u, v, r, x, t, tuple(scores)), debit))
     return sorted(out)
 
 
@@ -357,16 +366,29 @@ def grids(primary, log):
     meta = weights(primary, log)
     cap = capacities(primary, log)
     output = []
+    without_debit = []
+    gain = WEIGHTS[2][6][1] - WEIGHTS[2][8][0]
     for L, a, b in pairs(primary):
         if primary:
-            rows = grid_primary(L, a, b, cap, meta)
+            cases = grid_primary(L, a, b, cap, meta)
         else:
-            rows = grid_independent(L, a, b, cap)
+            cases = grid_independent(L, a, b, cap)
+        rows = [row for row, _ in cases]
         key = f"L{L}_a{a}_b{b}"
         require(
             rows and all(y[:6] < z[:6] for y, z in zip(rows, rows[1:])),
             "missing or repeated cases " + key,
         )
+        if L == 9:
+            for row, debit in cases:
+                x, t = row[4:6]
+                require(valid_debit(b, t, x, debit), "invalid transpose debit " + key)
+                if (a, b) == (8, 7) and row[:6] == (1, 0, 0, 0, 3, 3):
+                    # Four overdraws the target. One would allow a kernel of dimension two.
+                    control(log, "transpose_target", debit, 4, lambda d: valid_debit(7, 3, 3, d))
+                    control(log, "transpose_kernel", debit, 1, lambda d: valid_debit(7, 3, 3, d))
+            minimum = min(row[-1][0] - gain * debit for row, debit in cases)
+            without_debit.append((a, b, minimum))
         margin = min(max(y[-1]) for y in rows)
         control(log, key + "_strict_margin", margin, 0, positive)
         output.append((L, a, b, len(rows), margin, rows))
@@ -376,8 +398,8 @@ def grids(primary, log):
         (8, 7, 7, 82, 1554),
         (8, 7, 8, 755, 202),
         (8, 8, 7, 170, 1509),
-        (9, 7, 7, 345, 1374),
-        (9, 7, 8, 592, 299),
+        (9, 7, 7, 345, 1504),
+        (9, 7, 8, 592, 429),
         (9, 8, 7, 855, 229),
     ]
     for i, (d, rows, edges, _) in enumerate(meta):
@@ -388,7 +410,8 @@ def grids(primary, log):
         )
         exact(log, f"signed_rows_{d}", tuple(rows), sums[i])
         exact(log, f"arrows_{d}", len(edges), (85, 85, 100)[i])
-    exact(log, "extra_debit", WEIGHTS[2][6][1] - WEIGHTS[2][8][0], 130)
+    exact(log, "extra_debit", gain, 130)
+    exact(log, "without_extra_debit", without_debit, [(7, 7, 1374), (7, 8, 299), (8, 7, -31)])
     for row, ref in zip(output, expected):
         exact(log, f"grid_{ref[0]}_{ref[1]}_{ref[2]}", row[:5], ref)
     exact(log, "all_grid_ranges", len(output), len(expected))
@@ -2379,6 +2402,8 @@ def weighted_modules(primary, log):
 
     parity_lists = [[i for i in range(32) if size(i) % 2 == r] for r in (0, 1)]
     hist2, hist3 = collections.Counter(), collections.Counter()
+    # For two copies every letter can have degree 3, giving pairs of weight 6
+    # and a jump of 7. Only the three-copy list uses (3, 3, 3, 3, 7).
     for row in pencils(32, 10):
         op = contraction_matrix(row, primary)
         r, s = [irank((op[i] for i in group), primary) for group in parity_lists]
@@ -2569,7 +2594,7 @@ def calculate(primary):
         "ordinary_cones": straights(primary, log),
         "weighted_cones": weighted_modules(primary, log),
     }
-    require(len(dict.fromkeys(log.values())) == len(log) == 263, "negative control inventory")
+    require(len(dict.fromkeys(log.values())) == len(log) == 266, "negative control inventory")
     report["controls"] = log
     return report
 

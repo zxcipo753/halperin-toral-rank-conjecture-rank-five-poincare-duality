@@ -50,8 +50,9 @@ An almost-free action of a five-torus on a nonempty finite CW complex
 forces the sum of its rational Betti numbers to be at least \(28\).
 The bound rises to \(30\) if the top rational cohomology degree is
 even or at most \(16\), and to \(32\) through degree \(14\).
-Under rational Poincar\'e duality we prove the sharp bound \(32\) in
-every dimension. The algebraic results allow arbitrary positive even
+On every component satisfying rational Poincar\'e duality we prove
+the sharp bound \(32\) in all dimensions.
+The algebraic results allow arbitrary positive even
 transgression degrees. For a minimal free flag over five parameters,
 an ordered exterior square and a projection in fourth cohomology give
 rank at least \(26\), or \(28\) in even top degree, without a product.
@@ -84,10 +85,14 @@ model. In rank five the two intermediate groups
 paired by a determinant recover the same parity of the base.
 This prevents the rank-four argument from comparing the two parities.
 
-A related difficulty arises from the Koszul filtration. For almost-free
-actions with formal quotient, Ustinovskii \cite{UH} obtained the
-conjectured bound through rank five by estimating Tor. More generally, Walker's total rank
-theorem \cite{Walker} bounds the dimension of the Tor page from below
+A related difficulty arises from the Koszul filtration. For an
+almost-free action with formal homotopy orbit space, Ustinovskii's
+revised preprint \cite[Corollary~2.5]{UH} gives the quadratic lower
+bound \(\tfrac32(r-1)^2+8\) at \(r=5\), where it equals \(32\).
+The 2012 journal article gave the cutoff \(r\le4\). Its 2014
+correction added the formality hypothesis to the collapse argument.
+More generally, Walker's total rank theorem \cite{Walker} bounds
+the dimension of the Tor page from below
 by \(32\) at rank five. Later differentials can decrease that dimension
 even for principal extensions, as Example~\ref{ex:principal} illustrates.
 We work with the minimal differential after these losses.
@@ -96,16 +101,20 @@ There are also results in arbitrary rank under geometric or algebraic
 hypotheses. Ustinovskii \cite{Ustinovskiy} treated almost-free subtori
 of the coordinate torus on moment-angle complexes. Amann and Zoller
 \cite[Theorem~A]{AZ} proved the inequality for MOD-formal actions and
-actions with formal core, among other cases. For a \(c\)-symplectic
+actions with formal core. Their theorem also covers spaces of dimension
+at most seven and simply connected spaces of dimension at most eight.
+For a \(c\)-symplectic
 space one has Poincar\'e duality of dimension \(2m\) and a class
 \(\omega\) of degree two with \(\omega^m\ne0\). Zoller \cite{Zoller}
 established the conjecture in this setting through dimension eight.
 Wu and Peng \cite[Theorem~A]{WPcsymp} proved it when \(r-d\le6\)
 or \(2m-d\le16\), where \(d\) is the rank of the degree-one
 transgression. Their argument uses the power of \(\omega\), which
-need not exist for a duality space of rank five. Here we treat rank
-five under duality in every formal dimension, even or odd, without any hypothesis
-on degree two. The rank-six and higher-rank low-dimensional results
+need not exist for a duality space of rank five. Here we prove the
+sharp bound for almost-free \(T^5\)-actions on connected finite CW
+complexes with rational Poincar\'e duality in every formal dimension,
+without any hypothesis on degree two.
+The rank-six and higher-rank low-dimensional results
 for \(c\)-symplectic spaces in \cite{WPcsymp} remain separate.
 
 \subsection*{Principal extensions}
@@ -158,8 +167,10 @@ Poincar\'e duality algebra and which admits an almost-free
 \begin{equation}\label{eq:topological}
                        \dim_{\Q}H^*(X;\Q)\ge32 .
 \end{equation}
-In particular this holds for every closed orientable manifold of any
-dimension admitting such an action.
+The same bound holds on each component of a nonempty finite CW
+complex admitting such an action if each component has rational
+Poincar\'e duality. In particular it holds for every closed orientable
+manifold admitting such an action.
 
 More generally, let \(X\) be connected with rational cohomology a
 Poincar\'e duality algebra. It suffices that \(X\) admit a rational
@@ -494,7 +505,9 @@ complementary \Cech{} degrees \(1\) and \(3\) of a given kernel
 recover the same base parity, and degree \(2\) pairs with itself.
 The determinant argument loses its link between \(M\) and \(N\).
 
-We retain the cohomology products of the connecting classes.
+Under the connectedness, finiteness and duality hypotheses of
+Theorem~\ref{thm:main}, we use the cohomology products of the
+connecting classes.
 In odd formal dimension with nonzero odd base cohomology, four copies
 of the connecting class of the unit and two complementary odd classes
 give a nonzero exterior class killed by symplectic contraction. A global
@@ -2103,13 +2116,18 @@ permutations, gives a resolution of the ordinary exterior power.
 Each term of index \(j\) is a summand of a split bundle with generator
 degrees at least \(-j\).
 
-Take \Cech{} cohomology first. Only rows zero and four occur.
-Through total degree four the cohomology of the section complex in
-row zero survives, since an incoming differential from row four
-would have to start five columns earlier. The only additional
-piece in total degree four embeds into row four at column zero,
-and the edge map is induced by \(B\hookrightarrow P\) on exterior
-powers. This proves both bounds. For a single kernel the section
+For this resolution \(K^\bullet\) of \(\Lambda^k B\), the page
+\(E_1^{p,q}=\HU^q(K^p)\) has only rows zero and four. The only
+possible higher differential between them is \(d_5\) of bidegree
+\((5,-4)\), so the section cohomology survives through column four.
+The edge map
+\[
+ \HU^4(\Lambda^k B)\longrightarrow\HU^4(K^0)=\HU^4(\Lambda^k P)
+\]
+is induced by inclusion. Its image is \(E_\infty^{0,4}\) and its
+kernel is \(E_\infty^{4,0}=H^4(\Gamma K^\bullet)\), zero below
+degree \(-4\). Both bounds pass to direct summands since exterior
+powers preserve split inclusions. For a single kernel the section
 complex gives \eqref{eq:groups} through index three. In particular
 \(\HU^3(Y)=N[-3]\) starts in degree at least \(-2\).
 
@@ -2156,9 +2174,11 @@ tensors have independent reductions in the indicated components.
 Apply minimality and the row-zero argument of Lemma~\ref{lem:right}.
 \end{proof}
 
-There is a useful variant that uses only the odd generators actually
-hit by the first even column. We give its cochain proof to make the
-order of multiplication explicit when the local lifts fail to glue.
+The next lemma locates an obstruction using only the odd generators
+hit by the first even column. Its ordered cochain calculation gives
+explicit corrections when the local lifts fail to glue. For the rank
+bounds below the shorter right-resolution argument in
+Lemmas~\ref{lem:right} and~\ref{lem:firsttwo} suffices.
 
 \begin{lemma}[Two consecutive obstructions]\label{lem:ordered}
 Choose a free generator \(v_0\) of \(P\) of degree \(x\), lifting it to the
@@ -2284,14 +2304,19 @@ For \(r=4\) the cubic class lies in \(\HU^3(E)\), which starts at
 
 For \(r=5\) we have \(s\le3w+x<4w\). The fourth class in
 \(\HU^4(E)\) has degree strictly below \(-4\). By
-\eqref{eq:rightfour} some coordinate \(\lambda\) of \(P\), of
-degree \(-q\) with \(q\ge x\), detects it. Under the complementary
-isomorphism this projection is wedging \(c_*^4\) with \(\lambda\),
-with the line shifts understood. Hence \(c_*^3\wedge\lambda\ne0\),
-since one more multiplication by \(c_*\) gives the detected class
-up to sign. This gives a class in
+\eqref{eq:rightfour} some coordinate \(\lambda\) of \(P\) at a
+generator of degree \(q\ge x\) detects it. On restriction to \(E\),
+\[
+ \deg_{E^*}\lambda=-q,\qquad \deg_{R}\lambda=w-q .
+\]
+Under the complementary isomorphism the projection is
+\(c_*^4\wedge\lambda\) up to sign. Thus \(c_*^3\wedge\lambda\ne0\),
+since wedging once more with \(c_*\) gives the detected class.
+This gives a class in
 \(\HU^3(E)_{s-3(w+1)-q}\), so \(s\ge3w+q+1>3w+x\).
-This contradiction proves \(a\ge7\). Reversal gives \(b\ge7\).
+Even when \(q=x=0\), possible with several bottom generators,
+the lower bound exceeds the upper bound by one. This contradiction
+proves \(a\ge7\). Reversal gives \(b\ge7\).
 
 \subsection*{Odd top degree}
 
@@ -2566,8 +2591,8 @@ direct by \eqref{eq:groups}. In particular \(U_2^\vee\) is cyclic if nonzero, by
 ideal of relations \(I=\ann_S1\) kills them and their duals, and \(S/I=S1\subset
 M\).
 
-For a nonzero piece write \(I_i=\ann_S U_i\), \(s_i=\mu_S I_i\). Then \(s_i\ge5\),
-and equality makes \(S/I_i\) have one-dimensional socle. For this take the Koszul
+For a nonzero piece write \(J_i=\ann_S U_i\), \(s_i=\mu_S J_i\). Then \(s_i\ge5\),
+and equality makes \(S/J_i\) have one-dimensional socle. For this take the Koszul
 complex of the minimal homogeneous generators and the augmented \Cech{} complex in
 total index \(p-j\) on Koszul degree \(j\), with the sign of \eqref{eq:ext}.
 Koszul homology is of finite length since wedge by a letter is a homotopy for its
@@ -2579,15 +2604,15 @@ variable Koszul resolution identifies that Tor with the socle up to shift.
 Dualizing the socle identifies its dimension with the number of generators of the
 vector-space dual.
 
-If \(U_1\ne0\), the row \(\pi\delta_0\) has entries in \(I_1\) by
-\eqref{eq:oddparts}. For each minimal generator \(f_i\) of \(I_1\) choose \(u_i\)
+If \(U_1\ne0\), the row \(\pi\delta_0\) has entries in \(J_1\) by
+\eqref{eq:oddparts}. For each minimal generator \(f_i\) of \(J_1\) choose \(u_i\)
 with \(\delta_0u_i=f_i e\). Their degrees \(|f_i|+c-1\) are positive because
 \(c\ge1\). Their reductions are independent since any relation would give one on
-the \(f_i\) modulo \(\fm I_1\) by the row. Extend them with the unit to a
+the \(f_i\) modulo \(\fm J_1\) by the row. Extend them with the unit to a
 homogeneous basis (a basis modulo \(\fm\) lifts by graded Nakayama, with inverse
 by equal free ranks). Clear the row on the remaining columns by subtracting
 multiples of these \(u_i\), preserving the unit. The remaining split domain
-\(F_0'\) of rank \(m-s_1\) maps onto \(R[-1]\) on \(U\), with image on sections
+\(F_0^-\) of rank \(m-s_1\) maps onto \(R[-1]\) on \(U\), with image on sections
 precisely the boundaries in \(\Gamma R\) in the shifted grading. This follows by
 projection since the removed images have only line component. Its kernel \(V\) has
 rank \(a+1-s_1\). By the section cokernel and the two next connecting maps its
@@ -2602,29 +2627,32 @@ and \(U_1,U_1^\vee\) are both cyclic up to shifts.
 
 If \(U_2\ne0\), each coordinate of \(e\) in \(F_1\) kills \(U_2\) by
 \eqref{eq:oddparts} and the kernel assertion of \eqref{eq:groups}. Conversely
-\(f\pi\) for \(f\in I_2\) extends to \(F_1\), with shifts understood. Indeed by
+\(f\pi\) for \(f\in J_2\) extends to \(F_1\), with shifts understood. Indeed by
 \eqref{eq:residue} the image on dual sections is the annihilator of the kernel on
 fourth cohomology, namely \(P_4(N)\), and \eqref{eq:oddparts} gives the
 annihilation. Choose extensions \(\gamma_i\) for minimal generators \(f_i\) of
-\(I_2\). They satisfy \(\gamma_i(e)=f_i\), so their reductions are independent by
-\(e\in I_2F_1\). Their common kernel \(F_1'\) is split of rank \(m-s_2\) by dual
+\(J_2\). They satisfy \(\gamma_i(e)=f_i\), so their reductions are independent by
+\(e\in J_2F_1\). Their common kernel \(F_1^-\) is split of rank \(m-s_2\) by dual
 basis extension. It contains \(R\) as a subbundle by restriction of local
 retractions. Write
 \[
-                  0\to R\to F_1'\to V[-1]\to0.
+                  0\to R\to F_1^-\to V[-1]\to0.
 \]
 The inclusions on the left and in the middle give a map to \eqref{eq:parity} and
 an induced \(V\to Y\). The rank of \(V\) is \(a+1-s_2\). Its first two
 intermediate groups come from the next groups of \(R\), and its third comes from
-the kernel of the map \(\HU^4(R)\to \HU^4(F_1')\). This kernel is \(P_4(U_1)\) by
-\eqref{eq:oddparts}, since \(F_1'\) is a summand. The three groups of \(V\) are
+the kernel of the map \(\HU^4(R)\to \HU^4(F_1^-)\). This kernel is \(P_4(U_1)\) by
+\eqref{eq:oddparts}, since \(F_1^-\) is a summand. The three groups of \(V\) are
 therefore
 \[
                        N[-1],\quad M[-2],\quad U_1[-3].
 \]
 Lift \(\xi\) from \(\HU^1(R)_{-1}\) to \((\Gamma V)_0\) by the connecting
-surjection. Its image in \(Y\) is the unit, since \(F_1\) has no sections of
-degree \(-1\). Thus the unit retraction splits a line of \(V\). Removing it again
+surjection. By naturality its image in \(Y\) and \(\one\) have the same
+connecting class. Their difference therefore lies in
+\(\delta_1((\Gamma F_1)_{-1})=0\) by \eqref{eq:parity}. Thus the lift
+maps to the unit itself, with no connectedness assumption, and the
+unit retraction splits a line of \(V\). Removing it again
 gives unequal outer lengths and rank \(a-s_2\ge3\). Hence \(a=8,\ s_2=5\),
 and \(U_2^\vee,U_2\) are both cyclic up to shifts.
 
@@ -2839,7 +2867,8 @@ colength.
 
 At \(b=8\) with \(D\) even and \(\dim H^\ell(A)=2\), remove both
 top boundaries and write \(X=R\oplus L_w^2\), \(d_R=\rk R=6\).
-This includes the possible pair \((7,8)\) in \eqref{eq:rankpairs}.
+For the pair \((7,8)\) in \eqref{eq:rankpairs} this analysis applies
+only to the subcase with two top boundaries.
 Let \(B_R\) be the ideal of the coordinates in \(F_1\) of the
 projected columns \(\operatorname{pr}_R\delta_0\), included back
 into \(F_1\). Then
@@ -3209,7 +3238,7 @@ This proves condition (iv) and completes Theorem~\ref{thm:criteria}.
 Extend \(S\) to \(S'=k[u_1,\dots,u_5]\) by \(t_i\mapsto u_i^{w_i/2}\),
 \(|u_i|=2\). A homogeneous basis consists of monomials whose exponent at \(i\)
 lies between zero and \(w_i/2-1\). The extension is faithfully flat and finite,
-and the inverse image of the origin is the origin. Form the actual algebra
+and the inverse image of the origin has support the origin. Form the algebra
 \(A'=A\otimes_S S'\). The extended model is still minimal, and the extended
 equivalence with \(A'\) gives its free model. More precisely tensor with the
 variable Koszul resolution of \(k\) over \(S'\). This preserves quasi-isomorphisms
@@ -3369,9 +3398,12 @@ Thus the dual bottom has at most \(R\) linear relations and
 \subsection*{Counts that apply on every page}
 
 Use the exterior filtration of Section~\ref{sec:examples}.
-In base degree \(j\), its first differential deletes the \(i\)-th
-letter and multiplies by the corresponding class with sign
-\((-1)^{j+i-1}\), by the derivation rule. The filtration is finite.
+For a coefficient of base degree \(j\) and a word
+\(e_{\nu_1}\wedge\cdots\wedge e_{\nu_p}\) with \(\nu_1<\cdots<\nu_p\),
+the first differential deletes \(e_{\nu_i}\) and multiplies by
+\(t_{\nu_i}\) with sign \((-1)^{j+i-1}\). Here \(i\) is the
+occupied position in the ordered word and \(\nu_i\) is the
+variable label. The filtration is finite.
 A differential lowering length by \(s\) raises the total degree by
 one and hence raises base degree by \(s+1\). A cell \((j,p)\) with base degree
 \(j\) and exterior length \(p\) has initial size \(\binom5p c_j\) and parity
@@ -3410,19 +3442,64 @@ Specifically contraction is a derivation and the wedge of degrees \(p,6-p\)
 vanishes, so moving a contraction between them contributes \((-1)^{p+1}\). The
 coefficient parity sign is constant at each base degree and does not change rank.
 
-For \(L=9\) debit a further
+For \(L=9\) consider the additional first-page arrow
+\((6,1)\to(8,0)\). Put \(V=k^5\) with basis \(e_1,\ldots,e_5\)
+and \(H'=H(F')=H^\vee[9]\). The arrow and its transpose are
+\[
+\begin{aligned}
+ d_1^{6,1}&: H^6\otimes V\longrightarrow H^8,
+      &\sum_i z_i\otimes e_i&\longmapsto\sum_i t_i z_i,\\
+ (d_1^{6,1})^*&: H'^1\longrightarrow H'^3\otimes V^*,
+      &y&\longmapsto (t_i y)_{i=1}^5 .
+\end{aligned}
+\]
+Thus we need the common kernel of the five multiplications on a
+single copy of \(H'^1\). The row map \(H'^1\otimes V\to H'^3\)
+would instead correspond to \((6,5)\to(8,4)\) under the wedge pairing.
+Set
+\[
+ K=\{y\in H'^1:t_i y=0\text{ for }1\le i\le5\},\qquad
+ k_0=\dim_k K .
+\]
+Since \(\dim_k H'^1=x\), the required rank is \(x-k_0\).
+We claim the following purely additive bound.
 \begin{equation}\label{eq:extracell}
-                  \max(0,5x-m+t+1)
+ 4k_0+t\le b,\qquad
+ \rk d_1^{6,1}=x-k_0\ \ge\
+ \max\!\big(0,\,x-\lfloor(b-t)/4\rfloor\big).
 \end{equation}
-between \((6,1)\) and \((8,0)\). Indeed the transpose is the map
-from five copies of the dual degree-one classes to dual degree
-three. Their \(5x\) linear multiples are independent in the free
-module. Only differentials of dual degree-two generators can
-give relations, since the bottoms are closed. At most \(m-t-1\)
-such generators occur, reserving \(t\) bottom coordinates and at
-least one top even coordinate. This pair of cells is disjoint
-from all the preceding ones. Each deletion gains \(130\) in the
-last array below.
+
+Represent a basis of \(K\) by cycles
+\(y_1,\ldots,y_{k_0}\) in \((F'_1)^1\). There are no boundaries
+in degree one and \((\fm F'_1)^1=0\), so their reductions are
+independent. They extend to a homogeneous free basis of \(F'_1\).
+Consequently the \(5k_0\) vectors \(t_i y_j\) are linearly independent
+over \(k\) in \((F'_1)^3\). All are boundaries by definition of \(K\).
+Choose \(w_{ij}\in(F'_0)^2\) with \(\delta'_0 w_{ij}=t_i y_j\).
+Every vector in \((\fm F'_0)^2\) is a linear combination of the
+degree-zero generators with linear polynomial coefficients. Those
+generators are closed, so \(\delta'_0((\fm F'_0)^2)=0\).
+If a \(k\)-linear combination of the \(w_{ij}\) lies in \(\fm F'_0\),
+applying \(\delta'_0\) gives the same relation among the \(t_i y_j\).
+Hence the \(w_{ij}\) have independent reductions.
+
+The \(t\) bottom basis vectors of \(F'_0\) have degree zero and
+the \(w_{ij}\) have degree two. Their reductions are therefore
+jointly independent, so together they extend to a homogeneous free
+\(S\)-basis of \(F'_0\) by graded Nakayama.
+Over \(\operatorname{Frac}(S)\) their span has
+dimension \(t+5k_0\) and maps under \(\delta'_0\) into the
+\(k_0\)-dimensional span of the \(y_j\). By rank-nullity its
+intersection with the kernel has dimension at least \(t+5k_0-k_0=t+4k_0\).
+Since \(D=14\) is even, \eqref{eq:shifteddual} gives
+\(\rk Y'=\rk\ker\delta'_0=b\). Hence \(4k_0+t\le b\), so
+\(k_0\le\lfloor(b-t)/4\rfloor\), proving \eqref{eq:extracell}.
+
+We debit the lower bound in \eqref{eq:extracell} at both cells.
+Since \(t\le b-4\), the debit lies between zero and the dimension
+\(x\) of \((8,0)\) on every tuple in \eqref{eq:oddcells}.
+Both cells are disjoint from all ten preceding pairs. Each unit of
+rank gains \(z_{6,1}-z_{8,0}=130\) in the last array below.
 
 The three weight arrays below are listed by \(j\) in rows, with \(p=0,\ldots,5\)
 from left to right. Use the first two for \(L\le8\), padding by zeros in the cell
@@ -3482,17 +3559,16 @@ weights are
 \end{array}
 \]
 }
-Thus in each case the post-debit count is bounded below using \(c_4=C_4\), with
-the other unprescribed rows set to zero except \(c_7=5t-R\) for \(L=9\).
-The debits depend only on the listed parameters. For each pair
-loop over all integers \(g,u,v,r,x\) in \eqref{eq:lowercells} and
-\eqref{eq:evencells} for \(L\le8\), or \(g,u,v,r,x,t\) in
-\eqref{eq:lowercells} and \eqref{eq:oddcells} for \(L=9\).
-From the scalar product of the substituted dimensions and the
-displayed row sums subtract \(dm\). For every debit add the rank
-times the odd weight minus the even weight. Take the larger result
-when two arrays apply. The table gives the number of tuples and
-the minimum of this final margin.
+For a lower bound substitute \(c_4=C_4\) and, at \(L=9\),
+\(c_7=5t-R\). The remaining unspecified rows have zero signed sum.
+In particular \(c_6\) drops out while the gain from \((6,1)\to(8,0)\)
+remains. For each pair enumerate the integer tuples in
+\eqref{eq:lowercells} subject to \eqref{eq:evencells} for \(L\le8\)
+or \eqref{eq:oddcells} for \(L=9\). Multiply each dimension by its
+signed row sum, add the products and subtract \(dm\). For each
+debit add the rank times the difference of odd and even weights.
+When two arrays apply, take the larger margin for each tuple
+before minimizing.
 
 \begin{center}
 \begin{tabular}{@{}ccrr@{\qquad}crr@{}}
@@ -3501,22 +3577,29 @@ the minimum of this final margin.
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}
 &Pair&Tuples&Minimum&Pair&Tuples&Minimum\\
 \midrule
-&\((6,8)\)&364&488&\((7,8)\)&592&299\\
+&\((6,8)\)&364&488&\((7,8)\)&592&429\\
 &\((6,9)\)&451&103&&&\\
 &\((7,8)\)&755&202&&&\\
 \addlinespace
-Relaxed&\((7,7)\)&82&1554&\((7,7)\)&345&1374\\
+Relaxed&\((7,7)\)&82&1554&\((7,7)\)&345&1504\\
 &\((8,7)\)&170&1509&\((8,7)\)&855&229\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The last two rows also test the even-\(D\) pairs before the
-line obstruction, retaining the linear test. For these rows with
-\(L\le8\) impose \(x=0\) and \(g+v\le a-4\). For \((7,8)\)
-the larger first grid already includes this range. Every minimum
-is positive, contradicting the final bound \(dm\) and proving
-\eqref{eq:signedcut}.
+The relaxed rows retain the linear test but omit the line obstruction.
+For even \(D\) and \(L\le8\) they impose \(x=0\) and \(g+v\le a-4\).
+The larger grid for \((7,8)\) already covers this range.
+
+At \(L=9\), even without \eqref{eq:extracell} the minimum is
+\(299\) for the sole surviving pair \((7,8)\) and \(1374\) for
+\((7,7)\). Only the relaxed pair \((8,7)\) then has a negative
+minimum, \(-31\). With \eqref{eq:extracell} the three minima are
+\(429,1504,229\), respectively. Thus every tuple in both grids
+has strictly positive margin, contradicting the final bound \(dm\)
+and proving \eqref{eq:signedcut}.
+Section~\ref{sec:verification} describes the two enumerations
+and identifies their common numerical report.
 
 \section{The rank-eight boundary and unique even edges}\label{sec:rankeight}
 
@@ -3577,8 +3660,11 @@ In particular \(B_0\subseteq I_v\).
 
 \begin{proof}
 Fix a homogeneous basis including \(v\), and take its coordinate
-row \(\tau\) for the top pairing and the dual bottom. On \(c^4\)
-the two contraction terms in \eqref{eq:pf} vanish. For any section
+row \(\tau\) for the top pairing and the dual bottom. Even with
+several top coordinates, the strict unit gives \(B(\one,-)=\tau\)
+for any such choice. Thus \(g(c)=\pm c_*\) by \eqref{eq:topform},
+without any perfection hypothesis. On \(c^4\) the two contraction
+terms in \eqref{eq:pf} vanish. For any section
 \(z'\) of \(X'=X^*[w]\), wedging \(*c^4\) with \(z'\) amounts,
 up to sign and the line twist, to contracting \(c^4\) by \(z'\).
 Each term evaluates a first class in a line and vanishes. Thus
@@ -3590,10 +3676,13 @@ follows by contracting the first, since the terms evaluating
 \(c_*\) again vanish in first line cohomology.
 
 Include the exterior power in the fourth tensor power by the
-normalized alternating projector. In the section complex of
-Lemma~\ref{lem:right}, \(\lambda(z')\tau^{\otimes4}\) in
-multi-index \((1,1,1,1)\) is therefore a boundary. Indeed the
-row-zero group injects in total degree four. To reach this
+normalized alternating projector. In multi-index \((1,1,1,1)\)
+each permutation of the four index-one factors contributes its
+signature from the resolution signs and the same signature from
+alternation. These signs cancel, so the projector fixes
+\(\tau^{\otimes4}\). Since the row-zero group injects in total
+degree four, \(\lambda(z')\tau^{\otimes4}\) is a boundary in the
+section complex of Lemma~\ref{lem:right}. To reach this
 component a differential must go from index zero to one in one
 of the four factors. Reading the coefficient of
 \(\tau^{\otimes4}\) thus puts \(\lambda(z')\) in the ideal of
@@ -3828,12 +3917,16 @@ lists predecessors of each target, minimizes over partitions of
 the linear relations and counts the cells after deletion. Both
 check the \(85,85,100\) arrow inequalities and monotonicity of
 the deletion bounds for \(1\le G\le7\), \(0\le r\le5G\).
-They reproduce every row of the margin table, including the debit
-\eqref{eq:extracell}. The three principal pairs give \(1{,}570\)
-tuples for \(L\le8\), with minimum \(103\). At \(L=9\) the single
-pair gives \(592\) tuples, with minimum \(299\). Including the
-relaxed rows gives \(1{,}822\) and \(1{,}792\) tuples with minima
-\(103\) and \(229\), respectively.
+For \eqref{eq:extracell} the first calculation uses the floor
+formula. The second maximizes \(k_0\) among integers in \([0,x]\)
+with \(4k_0+t\le b\) and removes \(x-k_0\) from each cell.
+Both reproduce every row of the table. The three principal pairs
+give \(1{,}570\) tuples for \(L\le8\), with minimum \(103\).
+At \(L=9\) the principal pair gives \(592\) tuples, with minimum
+\(429\). The two relaxed minima at \(L=9\) are \(1504\) and \(229\).
+Including the relaxed rows gives \(1{,}822\) and \(1{,}792\) tuples
+with minima \(103\) and \(229\), respectively. Both calculations
+also recover the three minima before the extra debit.
 
 The remaining calculations test the following identities,
 numerical consequences and examples.
@@ -3873,9 +3966,10 @@ coefficient comparisons for the pairing.
 
 \item Ordered differentiation checks the cup corrections in
 Lemma~\ref{lem:ordered}, with \(91\) choices for the two degrees.
-The degree comparisons of Section~\ref{sec:ordered} and the
-four-variable test are sampled for \(5\le D\le32\) at eight
-scales, giving \(224\) rows.
+The degree comparisons of Section~\ref{sec:ordered} are sampled for
+\(5\le D\le32\) at eight scales, giving \(224\) rows. The
+four-variable comparison uses the odd inputs as \(D_4\) for a
+numerical check of the gap \(4w_4-3w_4=w_4>0\) in Section~\ref{sec:low}.
 The six rank lists separate the two parities and the effects of
 the pairing and the line obstruction. On the \(70\) basis
 four-monomials in dimension eight, \eqref{eq:sixform} holds for
@@ -3888,10 +3982,13 @@ The latter identity is checked again with pair coefficients
 sums \(-48,360,720\) over \(5{,}880\) permutations in all.
 The separate seven-input calculation with two sections gives
 \(-2880,144\) over \(5{,}040\) permutations. The plane and
-simultaneous splitting tests use \(625\) matrices. The signed
-diagonal Tor calculation tests \eqref{eq:lengthform} on four
-modules of lengths \(1,2,2,3\) using their duals, and the square
-filtrations on \(48\) split strands. The descent tests include
+simultaneous splitting tests use \(625\) matrices. For four modules
+of lengths \(1,2,2,3\) and their duals, the program computes the
+dimensions of both flip eigenspaces of diagonal Tor in each degree.
+It substitutes these dimensions into \eqref{eq:eigenspace} at ranks \(6,8,12\)
+and checks the resulting alternating sums against \eqref{eq:lengthform}.
+This checks the substitution for the bundle cohomology lengths.
+The program also tests \(48\) split strands of the square filtrations,
 \(31\) nilpotent strings and balanced invariant factor lists for
 \((6,8),(7,7),(7,8)\). These numerical lists make no assertion
 of realizability.
@@ -3907,23 +4004,40 @@ minimum differences \(2,19,5\).
 \item For Section~\ref{sec:examples} the program recovers the
 dimensions \(768,488,440\), the representative and target quotient
 of \eqref{eq:d2}, the seven Jordan ranks, the two-copy contraction
-and the square-zero example. In exterior degrees one through five
-the two-copy rank limits are \(16,12,7,2,1\).
+and the square-zero example. The two-copy rank upper bounds in
+exterior degrees one through five are \(16,12,7,2,1\). The bound
+\(7\) in degree three is coarse. After a volume identification
+the middle block is an alternating matrix of size five, of rank
+at most four, and each outer block has rank at most one.
 Among \(132\) finite CDGA runs (\(126\) distinct inputs), \(106\)
 (\(102\) distinct) have both parities and detected failure of
 duality, and \(78\) (\(76\) distinct) have strict loss from the
 second page. Other tests cover \(20\) truncated exterior examples
-and a polynomial quotient. The two- and three-copy module tests
-use \(2{,}109\) and \(12{,}716\) unweighted lists and \(2{,}036\)
-and \(24{,}420\) weighted lists, without imposing a product.
+and a polynomial quotient.
+
+\item The two- and three-copy module tests use \(2{,}109\) and
+\(12{,}716\) unweighted lists, respectively, without imposing a
+product. For the \(2{,}036\) two-copy pencils the program uses only
+parity. Giving all five letters degree three makes every pair have
+weight six, so a jump of seven between copies gives differential
+degree one. The \(24{,}420\) weighted three-copy tests use letter
+degrees \((3,3,3,3,7)\), with shifts of seven between consecutive
+copies and fourteen from the first to the third.
 \end{itemize}
 
-Both calculations use exact arithmetic and produce the same
-serialized report. Each of \(263\) named controls accepts the
-original value, rejects a perturbation with its prescribed diagnostic
-and accepts the restored value. The bundle constructions, cohomology
-arguments, general identities and reduction to the finite ranges
-are proved in the text. No proof assistant is used.
+Both calculations use exact arithmetic. Their reports agree byte
+for byte in compact ASCII JSON with sorted keys. The report has
+\(188{,}369\) bytes and SHA-256 digest
+\begin{center}
+\small\texttt{6a4d87360e47d0f8fe65d4ad6576a90a0f5d11a591d0acbaefcdcf92331730f4}
+\end{center}
+The \(266\) named negative controls are mutation tests of the
+acceptance predicates. Each checks that a predicate accepts the
+computed value, rejects a prescribed perturbation with the exact
+diagnostic and accepts the restored value. The two calculations
+share the input arrays and the mathematical bounds. The bundle
+constructions, cohomology arguments, general identities and reduction
+to the finite ranges are proved in the text. No proof assistant is used.
 
 \section*{Author contributions and use of AI}
 
@@ -4012,8 +4126,13 @@ Yu.~M.~Ustinovskii,
 
 \bibitem{UH}
 Yu.~M.~Ustinovskii,
-\href{https://www.mathnet.ru/eng/dvmg232}{On almost free torus actions and Horrocks conjecture},
+On almost free torus actions and Horrocks conjecture,
+revised preprint \href{https://arxiv.org/abs/1203.3685}{arXiv:1203.3685}
+(2012), Corollary~2.5.
+\href{https://www.mathnet.ru/eng/dvmg232}{Journal article},
 \emph{Far Eastern Math. J.} \textbf{12} (2012), no.~1, 98--107.
+Correction, \href{https://www.mathnet.ru/eng/dvmg279}{Letter to the Editor},
+\emph{ibid.} \textbf{14} (2014), no.~1, 122.
 
 \bibitem{VB}
 K.~VandeBogert,

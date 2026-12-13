@@ -2,7 +2,7 @@
 
 **[Qian Peng](https://orcid.org/0009-0009-2486-2485)** (corresponding author, [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)) and **[Peiwei Wu](https://orcid.org/0009-0008-3096-1669)**
 
-Preprint | December 13, 2026 | Version 2.0.0 | [Repository](https://github.com/zxcipo753/halperin-toral-rank-conjecture-rank-five-poincare-duality) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+Preprint | December 13, 2026 | Version 2.1.0 | [Repository](https://github.com/zxcipo753/halperin-toral-rank-conjecture-rank-five-poincare-duality) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Main results
 
@@ -76,7 +76,7 @@ A successful run ends with `PASS`. The script uses exact integer and rational ar
 | Degree 15 | 59,400 input pairs, 629 retained and 2,516 quartic comparisons, with zero equalities |
 | Degree 17 | 3,250 lists, 29 retained, 14 projections and 5,005 sets of six quadrics |
 | Degree 19 | Minimum determinant gap 4 and 9,042 comparisons with strictly negative maxima |
-| Further examples | 132 finite CDGA lists, 20 truncated exterior examples, a polynomial quotient and two- and three-copy differential modules |
+| Further examples | 132 finite CDGA parameter runs (126 distinct model inputs), 20 truncated exterior examples, a polynomial quotient and two- and three-copy differential modules |
 
 All 286 distinct named negative controls must raise the expected exception with their own diagnostic. Checks remain active with Python optimization enabled. Section 22 gives the ranges and distinguishes the finite calculations from the general mathematical proofs. The arguments have not been formalized in a proof assistant.
 

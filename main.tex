@@ -175,16 +175,20 @@ classes by cocycles. Factoring the principal \(T^5\)-bundle
 stage has a cochain model given by adjoining an exterior generator
 transgressing to the corresponding degree-two cocycle, as verified by
 comparing the algebraic and topological Gysin sequences. Equivalently,
-the pullback theorem over the simply connected base \(BT\) identifies a
-rational model of the total space with \(A\otimes_S K\) \cite{FHT,FOT},
+since \(BT\) is simply connected with finite-type rational cohomology,
+the pullback theorem for fibrations over a simply connected base
+\cite[\S15]{FHT}, \cite[Chapter~2]{FOT} identifies a rational model of
+the total space \(ET\times X\simeq X\) with \(A\otimes_S K\),
 computing the derived tensor product with \(\Q\) over \(S\) via the
-relative Sullivan resolution \(K\). The simple connectivity used here
-is that of \(BT\). Neither simple connectivity nor nilpotence of \(X\)
-is required \cite{AZ,PW4}.
+relative Sullivan resolution \(K\). The simple connectivity hypothesis
+applies only to \(BT\); neither simple connectivity nor nilpotence of
+\(X\) is required \cite[\S2]{AZ}, \cite{PW4}.
 
-For an almost-free action on a finite CW complex or a closed manifold,
-the rational Borel cohomology is finite-dimensional by the finiteness
-theorem for torus actions \cite{AP, Zoller}. Connectedness gives
+For an almost-free action of \(T^5\) (meaning every isotropy group is
+finite) on a finite CW complex or a closed manifold, the Borel
+localization and finiteness theorem for torus actions
+\cite[Chapter~3]{AP}, \cite[\S2]{Zoller} ensures that the rational
+Borel cohomology \(H^*(B;\Q)\) is finite-dimensional. Connectedness gives
 \(H^0(B;\Q)=\Q\). Thus in both the geometric and the stated model
 setting, Theorem~\ref{thm:main} applies to the cohomology of \(X\).
 An orientable closed connected manifold has the required duality.
@@ -2098,18 +2102,18 @@ forcing \([\alpha]=0\).
 
 \subsection*{The rank-three case}
 
-Assume \(N\ne0\). For odd \(\ell\) put \(T=E\). For even \(\ell\) split off one
-top line, so \(E=T\oplus L_w\). In either case
+Assume \(N\ne0\). For odd \(\ell\) put \(T_Y=E\). For even \(\ell\) split off one
+top line, so \(E=T_Y\oplus L_w\). In either case
 \[
- (\HU^1(T),\HU^2(T),\HU^3(T))=(N[-1],M[-2],N[-3]).
+ (\HU^1(T_Y),\HU^2(T_Y),\HU^3(T_Y))=(N[-1],M[-2],N[-3]).
 \]
-In the even case the extra summand \(T[w]\) in \(\Lambda^2 E\) contributes nothing
+In the even case the extra summand \(T_Y[w]\) in \(\Lambda^2 E\) contributes nothing
 to \eqref{eq:twodegrees}, because \(x<w\), \(d_i<x\), and \(M,N\) have no negative
-degrees. Ranks at most two for \(T\) are therefore impossible by
+degrees. Ranks at most two for \(T_Y\) are therefore impossible by
 \eqref{eq:twodegrees}, as their exterior squares are zero or a line.
 
-Suppose \(\rk T=3\). Write \(\det T=L_c\), and put \(m_+=\max\deg
-M,\ n_+=\max\deg N\). The isomorphism \(\Lambda^2T=T^*[c]\) is wedge against
+Suppose \(\rk T_Y=3\). Write \(\det T_Y=L_c\), and put \(m_+=\max\deg
+M,\ n_+=\max\deg N\). The isomorphism \(\Lambda^2T_Y=T_Y^*[c]\) is wedge against
 the remaining argument. By \eqref{eq:residue} the three intermediate groups are
 \[
  N^\vee[c-W+3],\qquad M^\vee[c-W+2],\qquad N^\vee[c-W+1].
@@ -2126,7 +2130,7 @@ If \(\ell\) is odd then \(n_+=\ell>m_+\), impossible.
 If \(\ell\) is even then \(m_+=\ell\) and \(x\ge c-w\). Apply the same proof to
 \eqref{eq:shifteddual}. The original top retraction gives a bottom vector of the
 dual, and the original bottom gives the top line of the dual. More explicitly
-choose the original splitting \(Y=L_0\oplus L_w\oplus T\) with the first line
+choose the original splitting \(Y=L_0\oplus L_w\oplus T_Y\) with the first line
 spanned by \(u\) and the second projected onto by the chosen top coordinate
 through \eqref{eq:parity}. The dual bottom coordinate vector in \(F_1^*[D]\) is
 its pullback, hence spans the \(L_0\) of \(Y^*[w]\). The corresponding dual top
@@ -2150,8 +2154,8 @@ top for \(N\ne0\). The proof used just one bottom and, when \(D\)
 is odd, one top line. Further deletions require a degree check.
 
 Suppose \(\ell\) is odd and \(a=5\). Write \(E=Y/L_0\) as in
-Section~\ref{sec:ordered}. If \(E=L_j\oplus T\) with \(j>x\), then \(T\) has rank
-three. Formula \eqref{eq:initialvan} applies to \(\Lambda^2T\), and \(T[j]\)
+Section~\ref{sec:ordered}. If \(E=L_j\oplus T_Y\) with \(j>x\), then \(T_Y\) has rank
+three. Formula \eqref{eq:initialvan} applies to \(\Lambda^2T_Y\), and \(T_Y[j]\)
 contributes nothing at the two positions in \eqref{eq:twodegrees}, by \(j>x\) and
 nonnegativity. Thus \eqref{eq:sandwich} still gives a contradiction. Any odd dual
 cycle with nonzero reduction gives by \eqref{eq:shifteddual} a projection \(Y\to
@@ -4048,8 +4052,13 @@ at most one a primitive gcd generator has degree at least five, giving
 \(l_5\le1,\ l_7\le5\). The remaining case consists of three columns of
 generic rank one. Write them as scalar multiples of a primitive homogeneous vector
 in \(G'\) by the UFD argument. Its degree is at least two since degree zero would
-give one bottom line. Thus there are no degree-one columns on this list, and
-degree-three columns are independent linear multiples of a vector of degree two if
+give one bottom line. There are no degree-one columns on this list: a
+degree-one source has differential of degree two, so if the common primitive
+vector had degree two, that column would be a nonzero scalar multiple of it,
+forcing every other column on the same rational line to be a polynomial
+multiple of this column and giving a relation with nonzero reduction,
+contradicting the absence of odd edges. Degree-three columns are therefore
+independent linear multiples of a vector of degree two if
 there are at least two of them. In detail, the coefficients are homogeneous of
 polynomial degree at most one there, and constant coefficients for two such
 columns contradict independence. At degree five the relation count is bounded by
@@ -4718,9 +4727,8 @@ from \(G'\). The coefficients of the \(p'\) degree-three nonprimitives give a
 linear relation in the fourth linear space, costing at most \(T_4\). In the kernel
 with these coefficients zero the dimension is bounded by \(15t'+5q'\) minus the
 preceding product lower bound. Subtract also the images of linear multiples of the
-\(l\) even generators, dimension at least \(5l-T_3\). These are cycles (possibly
-with nonzero coefficients on the \(p'\) list), so this subtraction applies to the
-total bound. The result is \(c'_5\le C+T_4\). For \(d=3,4\), maximize using
+\(l\) even generators, dimension at least \(5l-T_3\). These are cycles, so this
+subtraction applies to the total bound. The result is \(c'_5\le C+T_4\). For \(d=3,4\), maximize using
 \(a_1+a_2\le d\), \(a_2\le a_1\), \(0\le h_1\le d-a_1-a_2\), \(h_2\le
 T_2+d-a_1-a_2-h_1\). The maxima by \(a_1=0,\ldots,d\) are respectively
 \((3,3,2,3)\) and \((6,6,5,6,12)\), including the six-quadric refinement. This
@@ -4730,9 +4738,14 @@ Write \(x_5=c_5\). For \(k_0=4\) one has \(x_5\le6\), \(n\le x_5+12\), and
 \(m_0\ge49+x_5\) by \eqref{eq:degreecost}: the two bottoms contribute at least
 two, \(c_2=5,c'_2\ge1,c_4\ge11,c_6\ge15+x_5,c_8\ge15\). For \(k_0=5\) one has
 \(x_5\le10\), \(n\le x_5+3\), \(m_0\ge34+x_5\). Here use
-\(c'_2\ge2,c_4\ge10,c_6\ge10+x_5,c'_4\ge5\), the last by counting the bottom
-multiples modulo at most three linear forms and the remaining primitives (with two
-bottoms even the crude subtraction \(30-5t'-q'\) suffices). The same endpoint
+\(c'_2\ge2,c_4\ge10,c_6\ge10+x_5,c'_4\ge5\). To verify \(c'_4\ge5\), note that
+when \(g'=1\) applying \eqref{eq:primitivebudget} with only the original bottom
+and the single dual bottom selected (so \(e=e'=1\) and \(k_0=5\)) allows at most
+two dual primitives relative to that single bottom; every dual degree-one column
+belongs to this list, giving \(t'\le2\), and combined with \(k'_0\le3\) we have
+\(q'\le3-t'\), whence
+\(c'_4\ge\binom{6-t'}{2}-q'\ge\binom{6-t'}{2}-(3-t')\ge5\). With two dual
+bottoms even the crude subtraction \(30-5t'-q'\) suffices. The same endpoint
 substitution in \eqref{eq:threecriterion} rules out both cases.
 
 \subsection*{Only the two prescribed edges}
@@ -4983,7 +4996,7 @@ are single and \(k_0=4\), \(R=5-k'_0\le3\), so the dual list is regular. At
 original side. In the latter case \(R=2\), so the two outer lengths agree, giving
 \(\dim U_G=\dim U_{G'}\). The annihilator of the dual bottom contains \(I\), which
 kills all of \(M\), and the two cyclic lengths agree. This proves equality of the
-ideals .
+ideals.
 \end{proof}
 
 \subsection*{Four sections of a rank-four bundle}
@@ -5282,9 +5295,11 @@ determinant comparison has minimum gap \(4\). The \(9{,}042\)
 extra-edge comparisons give the eight strictly negative maxima
 in Proposition~\ref{prop:noones}.
 
-\item In a family of \(132\) finite CDGA examples, \(106\) have
-both parities and detected failure of duality, and \(78\) of the
-full family have strict loss from the second page. Further tests
+\item Across \(132\) parameter runs of finite CDGA examples (counted with
+multiplicity; \(126\) distinct resulting model inputs), \(106\) runs
+(\(102\) distinct inputs) have both parities and detected failure of
+duality, and \(78\) runs (\(76\) distinct inputs) have strict loss from
+the second page. Further tests
 use a polynomial quotient and \(20\) truncated exterior examples.
 The two- and three-copy differential-module calculations cover
 \(2{,}109\) and \(12{,}716\) unweighted lists and \(2{,}036\) and
